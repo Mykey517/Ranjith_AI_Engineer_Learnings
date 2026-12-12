@@ -1,0 +1,29 @@
+[project]
+name = "aitesterblueprin4x"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Pramod Dutta", email = "pramoddutta_96@yahoo.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "crewai",
+    "langchain>=1.5.2",
+    "langchain-deepseek>=1.2.1",
+    "langchain-google-genai>=4.5.3",
+    "langchain-groq>=1.2.1",
+    "langchain-ollama>=1.2.0",
+    "openai>=2.30.0,<3",
+    "playwright>=1.65.2",
+    "pytest>=9.2.0",
+    "python-dotenv>=1.2.4",
+    "selenium>=4.52.0",
+]
+
+[project.scripts]
+aitesterblueprin4x = "aitesterblueprin4x:main"
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14.0"]
+build-backend = "uv_build"

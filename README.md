@@ -1,104 +1,69 @@
-# AITester Blueprint 4x
+# AI Tester Blueprint 4x
 
-AI-powered test automation blueprint.
+A practical field guide for QA engineers building and testing systems that use language models.
+
+Start with a login story. What can you assert from its acceptance criteria? Which earlier test already covers it? If an agent opens a browser and says it passed, what would convince you? Those questions connect the prompt templates, Jira workflows, retrieval systems, browser agents and evaluations in this repository.
+
+<a id="chapters"></a>
+<a id="chapter-directory"></a>
 
 ## Contents
 
-- [Overview](#overview)
-- [Chapters](#chapters)
-  - [Chapter 01: LLM Basics](#chapter-01-llm-basics)
-  - [Chapter 02: Prompt Engineering](#chapter-02-prompt-engineering)
-    - [The 54-skill QA prompt suite](#the-54-skill-qa-prompt-suite)
-    - [Install a skill](#install-a-skill)
-  - [Chapter 03: Local Test Case Generator](#chapter-03-local-test-case-generator)
-    - [Features](#features)
-    - [File structure](#file-structure)
-    - [Running the app](#running-the-app)
-    - [Environment variables](#environment-variables)
-    - [Data flow](#data-flow)
-  - [Chapter 04: JobKit AI](#chapter-04-jobkit-ai)
-  - [Chapter 05: Job Tracker AI](#chapter-05-job-tracker-ai)
-    - [Features](#features-1)
-    - [Tech stack](#tech-stack)
-    - [Data model](#data-model)
-    - [Running the app](#running-the-app-1)
-    - [State flow](#state-flow)
-  - [Chapter 06: Branding and LinkedIn Skills](#chapter-06-branding-and-linkedin-skills)
-    - [What it produces](#what-it-produces)
-    - [File structure](#file-structure-1)
-    - [Install the skill](#install-the-skill)
-    - [Pack pipeline](#pack-pipeline)
-    - [Voice spine](#voice-spine)
-    - [Hook ladder](#hook-ladder)
-  - [Chapter 07: AI Agents](#chapter-07-ai-agents)
-    - [The B.L.A.S.T. protocol](#the-blast-protocol)
-    - [A.N.T. 3-layer architecture](#ant-3-layer-architecture)
-    - [Running the agent](#running-the-agent)
-    - [Anti-hallucination design](#anti-hallucination-design)
-    - [Field notes from the build](#field-notes-from-the-build)
-  - [Chapter 08: n8n Agents](#chapter-08-n8n-agents)
-    - [The Jira agent pair (01, 02)](#the-jira-agent-pair-01-02)
-    - [Swapping the brain: local Ollama and Groq (03)](#swapping-the-brain-local-ollama-and-groq-03)
-    - [Bug triage into Google Sheets (04)](#bug-triage-into-google-sheets-04)
-    - [Production bug RCA pipeline (05)](#production-bug-rca-pipeline-05)
-    - [Social media content chain (06)](#social-media-content-chain-06)
-    - [Scheduled post generator with human approval (07)](#scheduled-post-generator-with-human-approval-07)
-    - [Screenshot to bug reporter (08)](#screenshot-to-bug-reporter-08)
-    - [Screenshot to bug reporter UI (09)](#screenshot-to-bug-reporter-ui-09)
-    - [Cross-chapter takeaway](#cross-chapter-takeaway)
-  - [Chapter 09: LangFlow](#chapter-09-langflow)
-    - [The bug triage flows](#the-bug-triage-flows)
-    - [Calling a flow from your own UI](#calling-a-flow-from-your-own-ui)
-  - [Chapter 10: RAG Basics](#chapter-10-rag-basics)
-    - [The five stages](#the-five-stages)
-    - [The step everyone skips](#the-step-everyone-skips)
-    - [Running it two ways](#running-it-two-ways)
-  - [Chapter 11: RAG Implementation](#chapter-11-rag-implementation)
-    - [Two workflows, one lesson](#two-workflows-one-lesson)
-    - [Why one document per row](#why-one-document-per-row)
-  - [Chapter 12: QABuddy, Hybrid RAG for QA](#chapter-12-qabuddy-hybrid-rag-for-qa)
-    - [Five decisions](#five-decisions)
-    - [Hybrid retrieval, measured](#hybrid-retrieval-measured)
-    - [Top-k cannot prove absence](#top-k-cannot-prove-absence)
-  - [Chapter 13: MCP Basics](#chapter-13-mcp-basics)
-    - [Tools, resources and prompts](#tools-resources-and-prompts)
-    - [25+ MCP ideas for QA](#25-mcp-ideas-for-qa)
-  - [Chapter 14: MCP Servers by Vibe Coding](#chapter-14-mcp-servers-by-vibe-coding)
-    - [Data first, then tools](#data-first-then-tools)
-    - [The 21 tools](#the-21-tools)
-    - [Connect from any MCP client](#connect-from-any-mcp-client)
-    - [Sharing it with students over a tunnel](#sharing-it-with-students-over-a-tunnel)
-    - [TestSkill Finder MCP: 100 QA skills for any LLM](#testskill-finder-mcp-100-qa-skills-for-any-llm)
-    - [How skill search works](#how-skill-search-works)
-    - [Files in this chapter](#files-in-this-chapter)
-  - [Chapter 15: Python and PyTest](#chapter-15-python-and-pytest)
-    - [The exercises so far](#the-exercises-so-far)
-    - [Identifier rules](#identifier-rules)
-    - [Literals and comments (ex_03)](#literals-and-comments-ex_03)
-    - [Data types, input and built-ins (ex_04)](#data-types-input-and-built-ins-ex_04)
-    - [Operators (ex_05)](#operators-ex_05)
-    - [Conditions (ex_06)](#conditions-ex_06)
-  - [Chapters 16-21: coming next](#chapters-16-21-coming-next)
-- [License](#license)
+| Part | Chapters |
+|---|---|
+| **I · From requirements to useful artifacts** | [01 · LLM Basics](#chapter-01-llm-basics) · [02 · Prompt Engineering](#chapter-02-prompt-engineering) · [03 · Local Test Case Generator](#chapter-03-local-test-case-generator) · [04 · JobKit AI](#chapter-04-jobkit-ai) · [05 · Job Tracker AI](#chapter-05-job-tracker-ai) · [06 · Branding and LinkedIn Skills](#chapter-06-branding-and-linkedin-skills) |
+| **II · Workflow automation** | [07 · AI Agents](#chapter-07-ai-agents) · [08 · n8n Agents](#chapter-08-n8n-agents) · [09 · LangFlow](#chapter-09-langflow) |
+| **III · Retrieval and tool access** | [10 · RAG Basics](#chapter-10-rag-basics) · [11 · RAG Implementation](#chapter-11-rag-implementation) · [12 · QABuddy, Hybrid RAG for QA](#chapter-12-qabuddy-hybrid-rag-for-qa) · [13 · MCP Basics](#chapter-13-mcp-basics) · [14 · MCP Servers by Vibe Coding](#chapter-14-mcp-servers-by-vibe-coding) |
+| **IV · Python and browser agents** | [15 · Python and PyTest](#chapter-15-python-and-pytest) · [16 · AI Agents with CrewAI](#chapter-16-ai-agents-with-crewai) · [17 · AI Agents with LangChain](#chapter-17-ai-agents-with-langchain) |
+| **V · Evaluation and next steps** | [18 · Why Evaluate LLMs?](#chapter-18-why-evaluate-llms) · [19 · DeepEval Basics](#chapter-19-deepeval-basics) · [20 · AI Agents with LangGraph](#chapter-20-ai-agents-with-langgraph) · [21 · DeepEval Framework](#chapter-21-deepeval-framework) |
 
-## Overview
+[How to use the book](#how-to-use-the-book) · [Glossary](#glossary) · [Supporting projects and field notes](#supporting-projects-and-field-notes) · [License](#license)
 
-AITester Blueprint 4x Where we will learn about a lot of things related to:
-- AI Agent
-- MCPs
-- RAG
-- LLM evaluations
-- Langchain
-- Langflow
-- ATAN
-- and many more things which will make us the AI-powered tester
+<a id="overview"></a>
 
-## Chapters
+## How to use the book
+
+Read the illustrated lesson in each chapter, try the question or exercise, then open its lab notes for code, diagrams and setup. Paths in links start at the repository root. Run shell commands from the directory named in the example.
+
+| If you want to… | Start here | What you can check |
+|---|---|---|
+| Do a first exercise without accounts | [Python comparisons](#chapter-15-python-and-pytest), then [DeepEval Exact Match](#chapter-19-deepeval-basics) | Predict an output, run it, and inspect a failing assertion or score. |
+| Build from an issue tracker | [Ticket readiness](#chapter-07-ai-agents), then [n8n](#chapter-08-n8n-agents) or [Langflow](#chapter-09-langflow) | Follow an issue key from the input through to the evidence in the result. |
+| Investigate an unsupported answer | [RAG Explorer](#chapter-10-rag-basics), then [QABuddy](#chapter-12-qabuddy-hybrid-rag-for-qa) | Inspect the retrieved passages before changing the generation prompt. |
+| Evaluate an assistant someone else built | [LLM evaluation](#chapter-18-why-evaluate-llms), then [the chatbot and voice exercises](#evaluate-a-model-a-chatbot-and-a-voice-agent) | Score an observed reply against independently supplied context. |
+
+**Choose the environment for the exercise.** The root Python project uses Python 3.13 or newer and `uv`. Chapter 19 has its own Python 3.12 setup and lockfile. Streamlit applications list their dependencies in their chapter, Java examples use Maven, and the front ends have their own Node manifests. A fixture, a recorded demo and a live provider call have different setup requirements. Each chapter identifies the path it uses. [Root project](pyproject.toml) · [DeepEval setup](chapter_19_DeepEval_Basics/install.md)
+
+**First experiment.** From the root, run this with Python 3. The script asks for three integers and prints `12`. Repeat it with a tie for the maximum. Before reading the implementation, write down one example that would distinguish comparing numbers from comparing strings. [Exercise 46](chapter_15_Python_PyTest/ex_06_Conditions/46.py)
+
+```sh
+printf '10\n12\n11\n' | python3 chapter_15_Python_PyTest/ex_06_Conditions/46.py
+```
+
+## Part I · From requirements to useful artifacts
+
+Begin with a login requirement. Decide what the evidence supports, specify the output you need, then carry those habits into a test generator, a résumé, a job tracker and a writing skill.
 
 ### Chapter 01: LLM Basics
-Foundation concepts of Large Language Models and AI fundamentals.
+
+![A question is checked against available evidence and missing observations.](docs/book/images/chapter-01.webp)
+
+A tester asks a model to write cases for a login form. It returns a plausible case that locks the account after three attempts. Where did *three* come from? A language model can continue a familiar pattern even when the requirement gives no number. That makes the expected result impossible to defend in a review.
+
+Give the model a short requirement such as “An invalid password displays an error.” Ask for its verified facts, unknowns, proposed test and self-check. You can justify attempting an invalid password and observing an error. The exact message, retry limit and lockout duration remain open questions. That separation is the first skill this book builds on. [Chapter 01 verification rules](chapter_01_LLM_BASICS/ANTI-HALLUCINATION.rules.md)
+
+**Try it on paper.** Add “after three consecutive failures” to the requirement. Identify which assertion you can now write and which details still need an answer.
 
 ### Chapter 02: Prompt Engineering
+
+![A login requirement becomes a structured prompt and test cases.](docs/book/images/chapter-02.webp)
+
+“Write Selenium code for a Salesforce login” leaves the model to choose the language, structure and success condition. RICE-POT makes those decisions reviewable. Its seven fields are role, instructions, context, expected result, parameters, output and tone. Fill in the expected result before choosing the output format. A neatly formatted script can still assert the wrong behavior. [Original task](chapter_02_Prompt_Eng/00_Task1.md) · [Prompt template](chapter_02_Prompt_Eng/01_RICE_POT_Template.md)
+
+**Follow one requirement into code.** Compare the valid and invalid login tests. Find the action shared by both in the page object, then find the different observation each test makes. For a different job, such as reviewing a Jira story, choose a skill from the catalog by the artifact you want back. [Selenium example](chapter_02_Prompt_Eng/RICE_POT_SeleniumAdvanceFramework/) · [54-skill catalog](chapter_02_Prompt_Eng/prompt_templates/README.md)
+
+<details>
+<summary>Prompt suite, skill catalog and installation</summary>
 
 RICE-POT template framework for structured prompt engineering, a Salesforce Selenium test
 framework built with the Page Object Model pattern, and a
@@ -285,7 +250,18 @@ cp -R "$skill_source" "$skill_destination"
 Then invoke it by name, such as `$api-contract-validator`. The 18 new skills also ship an
 `agents/openai.yaml` so Codex picks up their metadata.
 
+</details>
+
 ### Chapter 03: Local Test Case Generator
+
+![A Jira issue goes through the generator to produce test case rows.](docs/book/images/chapter-03.webp)
+
+The input to the Streamlit app is a **Jira key**. The app fetches the ticket, combines its description and acceptance criteria, fills a template and asks for a table with six columns. This gives you two places to investigate a bad case. Was the requirement missing when the prompt was assembled, or did the model add something unsupported after receiving it? [App and prompt assembly](chapter_03_Local_TC_Generator/src/app.py) · [Generation template](chapter_03_Local_TC_Generator/templates/testcase_creator.md)
+
+**Trace one row.** Pick its expected result and point to the ticket sentence that supports it. Then inspect the provider selection. A run configured to try Ollama first can fall back to Groq, so the provider used matters when comparing two outputs. [LLM client](chapter_03_Local_TC_Generator/src/llm_client.py)
+
+<details>
+<summary>Streamlit implementation, settings and data flow</summary>
 
 A two-screen Streamlit application that generates test cases from Jira tickets using a local LLM with cloud fallback.
 
@@ -311,14 +287,13 @@ chapter_03_Local_TC_Generator/
 │   ├── jira_client.py         # Jira REST API wrapper
 │   ├── llm_client.py          # Ollama + Groq orchestrator with fallback
 │   ├── requirements.txt       # Python dependencies
+│   ├── Finetune_Prompt.md     # Original design prompt
+│   ├── Prompt.md              # Project requirements
+│   ├── plan.md                # Implementation plan
 │   ├── .env                   # Credentials (git-ignored)
 │   └── config.json            # Runtime settings (git-ignored)
-├── templates/
-│   └── testcase_creator.md    # Test case generation template
-└── src/
-    ├── Finetune_Prompt.md     # Original design prompt
-    ├── Prompt.md              # Project requirements
-    └── plan.md                # Implementation plan
+└── templates/
+    └── testcase_creator.md    # Test case generation template
 ```
 
 #### Running the app
@@ -352,7 +327,18 @@ User types "create test cases for JIRA-102"
   -> Test cases rendered as a formatted markdown table in chat
 ```
 
+</details>
+
 ### Chapter 04: JobKit AI
+
+![A job description and existing experience inform a tailored résumé.](docs/book/images/chapter-04.webp)
+
+A job description describes what an employer wants. A résumé is a claim about work someone has actually done. This exercise puts a structured specification between the two. The writer can change the order of existing evidence, flag an unverified claim, and render a Word document after review. That intermediate file makes the editorial decisions inspectable. [Tailoring skill and writing rules](chapter_04_JobKitAI/resume-helper/resume-tailor/)
+
+**Compare the two outputs.** Open the Accenture and Mouser specifications beside the rendered résumés. Pick one skill emphasized for a particular role. Which part of the candidate's history supports it, and how did its placement change? [Structured specifications](chapter_04_JobKitAI/output/.specs/) · [Word examples](chapter_04_JobKitAI/output/)
+
+<details>
+<summary>Résumé specifications and rendering</summary>
 
 A resume tailoring toolkit that turns raw LinkedIn job exports into tailored,
 per-role resumes. The `resume-tailor` skill reads a job description, produces a
@@ -385,7 +371,18 @@ flowchart LR
 The repo ships two worked examples: specs and rendered docx files for an
 Accenture Test Automation Lead and a Mouser Electronics Software QA Team Lead.
 
+</details>
+
 ### Chapter 05: Job Tracker AI
+
+![An application card moves on a board backed by IndexedDB.](docs/book/images/chapter-05.webp)
+
+After tailoring a résumé, track what happened to the application. Here the interesting behavior is persistence. Moving a card updates its status in a browser database. The card's identifier ties the record before the move to the one you see after a reload. [Board implementation](chapter_05_JobTrackerAI/src/App.jsx) · [IndexedDB storage](chapter_05_JobTrackerAI/src/db.js)
+
+**Try a state transition.** Create a fictional application, move it to another column and reload the same browser profile. Look for one card with the new status. That single check exercises the UI, the write operation and the next read. The storage module also shows why an import replaces records inside a transaction.
+
+<details>
+<summary>Data model, state transitions and setup</summary>
 
 A local-first kanban board for tracking job applications. Six columns from
 Wishlist to Rejected, drag-and-drop between stages, all data stored in the
@@ -471,7 +468,18 @@ flowchart LR
 - **Q: What does it replace?** A: The spreadsheet. Status changes become a drag instead of a cell edit, and search plus metrics come free.
 - **Q: What's the gotcha?** A: Data lives only in that browser's IndexedDB. Use Export before clearing site data or switching machines; import replaces everything.
 
+</details>
+
 ### Chapter 06: Branding and LinkedIn Skills
+
+![A source idea becomes an article, a post and two image briefs.](docs/book/images/chapter-06.webp)
+
+A reusable writing skill has a testable contract. Here one seed produces four deliverables for two audiences. A long article has room for a worked example, while a LinkedIn post needs to make the same point in a shorter space. The two image briefs describe what an illustrator should show. [Chapter guide](chapter_06_Branding_LinkedinSkills/README.md)
+
+**Review a pack.** Start with the seed in the worked example. Trace one factual claim through the article and the post. Check each output against the deliverable specifications, including the image briefs. This is the same distinction you used in Chapter 02 between satisfying a requested format and preserving the meaning of the input. [Worked example](chapter_06_Branding_LinkedinSkills/content-repurpose-pack/references/worked-example.md) · [Deliverable specifications](chapter_06_Branding_LinkedinSkills/content-repurpose-pack/references/deliverable-specs.md)
+
+<details>
+<summary>Content formats, voice guide and hook examples</summary>
 
 A Claude/Codex skill that turns any content seed into a publish-ready pack in
 The Testing Academy voice. Drop in a title, rough bullets, a screenshot, a URL,
@@ -665,7 +673,24 @@ flowchart TB
 - **Q: What does it replace?** A: Re-prompting from scratch for length, banned phrases, first-comment splits, and image specs.
 - **Q: What's the gotcha?** A: A pack with no receipt is the biggest quality drop. Supply a real story, or accept a composite flagged for anonymization. No em dashes, anywhere.
 
+</details>
+
+[Back to contents](#contents)
+
+## Part II · Workflow automation
+
+The next three projects all use tickets. Compare who chooses the next step, where a model call occurs and which step reads or writes to an external system.
+
 ### Chapter 07: AI Agents
+
+![Ticket readiness leads to either a plan or questions for the author.](docs/book/images/chapter-07.webp)
+
+Before asking a model for a formal plan, decide whether there is enough evidence to plan from. The two synthetic tickets make that decision visible. BOOK-214 includes acceptance criteria and rich Jira content. BOOK-999 has a short description and no acceptance criteria. A useful outcome for the second ticket is a list of gaps the author can fill. [Fixture descriptions](chapter_07_AI_Agents/Test-Plan-Agent-Blast/fixtures/README.md)
+
+**Trace the decision.** Follow the normalized ticket through readiness, plan generation and rendering. The model supplies structured plan content. Python owns the checks and rendering, which lets the fixture tests exercise both paths offline. From the project folder, run `python tests/test_pipeline.py`. [Pipeline and setup](chapter_07_AI_Agents/Test-Plan-Agent-Blast/README.md) · [Offline checks](chapter_07_AI_Agents/Test-Plan-Agent-Blast/tests/test_pipeline.py)
+
+<details>
+<summary>Architecture, readiness gates and CLI</summary>
 
 A **Test Plan Agent**: give it a Jira ID, get back a formal 14-section test plan
 where every claim traces to a real field on the ticket. Built with the
@@ -824,7 +849,18 @@ Three findings that only surfaced by running it against a live Jira and a live m
 | **Groq counts `max_tokens` against the TPM limit** | The reservation is billed, not the completion. A 2,669-token prompt with `max_tokens: 8000` reads as 10,669 against an 8,000 cap. Check the reservation before slimming the payload. |
 | **`config.json` silently shadowed `.env`** | Saving credentials in the UI wrote them to `config.json`, which outranks `.env`, so later edits to `.env` were ignored with no indication. Settings now shows the source of every value. |
 
+</details>
+
 ### Chapter 08: n8n Agents
+
+![An automation workflow turns screenshot evidence into a Jira issue.](docs/book/images/chapter-08.webp)
+
+Read an n8n workflow from its trigger to its last observable action. In the Jira pair, fetching a ticket and creating one look similar on the canvas, but the second operation writes a record. Later flows add triage, a spreadsheet, root-cause reporting, social content and approval. An arrow tells you where data goes. Opening the node tells you what that step can do with it. [Nine workflow exports](chapter_08_n8n/Agents/) · [n8n workflow documentation](https://docs.n8n.io/workflows/)
+
+**Walk through the screenshot reporter.** Follow an uploaded image from the browser to the webhook, through report drafting, into the Jira attachment, then back to the UI. Identify the first node that changes Jira and the field that lets the UI open the resulting issue. The standalone front end lives at the repository root. [UI request and response contract](ui_screenshotbugAIAgent/README.md)
+
+<details>
+<summary>All nine workflows, prompts and the screenshot UI</summary>
 
 Nine n8n workflows plus the prompt files that drive them. The chapter walks the same
 Jira-agent idea from chapter 07 across a visual low-code canvas, then pushes past it
@@ -1232,7 +1268,7 @@ and a real UI in front of it.
 The front end lives in [`ui_screenshotbugAIAgent/`](ui_screenshotbugAIAgent/) (Vite + React
 + Tailwind) and is deployed on Vercel. A real run, end to end:
 
-![The UI after filing VWO-125 from a live login error](chapter_08_n8n/Agents/screenshot-bug-reporter-live-run.png)
+![The UI after filing VWO-125 from a live login error](docs/book/images/lab-08-screenshot-bug-reporter-live-run.webp)
 
 Note what the model read off that screenshot: the exact banner text, the email in the input
 (`opg73@singleuseemail.site`), the empty password field, the unchecked reCAPTCHA. That is
@@ -1310,7 +1346,18 @@ Workflows 01-04 and 06 are **agentic**: the model chooses which tool to call. Wo
 B.L.A.S.T. agent. The chapter is arranged so you feel the difference: agentic is faster to build and
 easier to demo, deterministic is what survives contact with a template your team signs off on.
 
+</details>
+
 ### Chapter 09: LangFlow
+
+![A ticket key enters a Langflow graph and comes back as a triage report.](docs/book/images/chapter-09.webp)
+
+A flow can return a convincing triage report even if it fetched the wrong ticket. Read the four numbered exports in order. The first connects chat to Groq. The second applies a triage prompt to chat input. The third fetches a fixed Jira issue. The fourth accepts a ticket key from the UI and inserts it into the request URL. The separate custom-component export is a further example in the same folder. [Flow exports](chapter_09_LangFlow/AIAgents/) · [Langflow flow concepts](https://docs.langflow.org/concepts-flows)
+
+**Check the boundary.** In the fourth example, follow `input_value` from the HTTP request to the ChatInput node. Check the fetched issue key before reading the model's prose. This catches a class of failures that an HTTP 200 alone cannot reveal. [UI integration notes](chapter_09_LangFlow/ui_bugtriage/README.md)
+
+<details>
+<summary>Node graphs, HTTP payloads and proxy configuration</summary>
 
 **Concept:** LangFlow is a visual low-code canvas for building AI pipelines, similar to
 n8n but purpose-built for LLM workflows. Drag nodes onto a canvas, connect them, and
@@ -1353,12 +1400,12 @@ langflow run          # opens http://localhost:7860
 
 #### The bug triage flows
 
-Four flows, each a step further than the last. All four fetch a Jira issue over REST,
-parse it, and hand it to DeepSeek with a triage prompt.
+The four numbered flows introduce chat, prompt-based triage, a fixed Jira request and a UI-driven request in sequence.
 
 | Flow | Ticket source | Callable from a UI? |
 |---|---|---|
 | `01_LangFlow_Simple_HelloWorld` | none, ChatInput to GroqModel | the hello-world |
+| `002_AI4X_002_..._Agent` | ChatInput passed to the triage prompt | chat input |
 | `03_AI4X_003_..._Agentic` | **hardcoded** `VWO-49` in the URL | no, input is ignored |
 | `004_AI4X_004_..._Via_UI` | **ChatInput** feeds `{issue_key}` into the URL | yes |
 
@@ -1428,7 +1475,24 @@ flowchart LR
 > public tunnel means anyone holding the API key can read your Jira through it. The flow
 > JSONs in this repo ship that header redacted to a placeholder.
 
+</details>
+
+[Back to contents](#contents)
+
+## Part III · Retrieval and tool access
+
+A model needs a way to find relevant facts and a way to request operations. Build retrieval from a single PDF up to a multi-source corpus, then expose a test catalog and a skill library through MCP.
+
 ### Chapter 10: RAG Basics
+
+![Document chunks are ranked before an answer is written.](docs/book/images/chapter-10.webp)
+
+Retrieval-augmented generation (RAG) gives a model selected passages to answer from. RAG Explorer lets you stop before generation. Start with its VWO requirements PDF. Inspect how extraction affects the text, where the chunk boundaries fall, and which three passages a search returns. Only then open Chat and read the prompt containing those passages. [Explorer walkthrough](chapter_10_RAG_Basics/01_RAG_Explorer/README.md)
+
+**Change one variable.** Keep the question fixed, change chunk size or overlap and re-ingest in the local version. Compare which passage contains the complete requirement. If the needed sentence is absent from the top results, changing the answer prompt alone cannot put that sentence into the evidence. [Server implementation](chapter_10_RAG_Basics/01_RAG_Explorer/server/app.py)
+
+<details>
+<summary>The five stages, local stack and demo</summary>
 
 **Concept:** RAG (Retrieval Augmented Generation) is how you get an LLM to answer from
 *your* documents instead of its training data: split the document into chunks, turn each
@@ -1450,7 +1514,7 @@ cd chapter_10_RAG_Basics/01_RAG_Explorer
 ./run.sh            # http://localhost:5190
 ```
 
-![RAG Explorer](chapter_10_RAG_Basics/01_RAG_Explorer/docs/01-ingest.png)
+![RAG Explorer](docs/book/images/lab-10-01-ingest.webp)
 
 #### The five stages
 
@@ -1532,7 +1596,18 @@ hosted build bakes the chunk vectors at build time and embeds the query client-s
 > That comes from one line in the system prompt in `server/app.py`, not from the model
 > being careful. Delete the line and it will happily make something up.
 
+</details>
+
 ### Chapter 11: RAG Implementation
+
+![Each test case row remains one retrievable document.](docs/book/images/chapter-11.webp)
+
+A paragraph can be split at a sentence boundary. A test case needs its preconditions, steps and expected result together. The n8n pair lets you compare character-based splitting with one document per CSV row. Choose a case ID and check whether a retrieved passage still contains the expected result for that same ID. [100-case corpus](chapter_11_RAG_Implementation/00_NAIVE_RAG/data/) · [Side-by-side workflow exports](chapter_11_RAG_Implementation/00_NAIVE_RAG/n8n/)
+
+**Follow the Langflow variants.** The naive export pairs ingestion and search with Astra DB. The advanced export adds a Cohere reranker to reorder candidates before the answer is generated. A reranker can promote a relevant candidate only if retrieval included it. Inspect the candidate list before judging whether the final response improved. The other exports include Chroma, revised chunking and a separate 500-case CSV. [Naive flow](chapter_11_RAG_Implementation/00_NAIVE_RAG/langflow/) · [Advanced flow](chapter_11_RAG_Implementation/01_ADVANCE_RAG/) · [Alternate and fixed flows](chapter_11_RAG_Implementation/LangFlow/)
+
+<details>
+<summary>CSV ingestion, metadata and retrieval examples</summary>
 
 **Concept:** naive RAG built on hosted infrastructure instead of local parts: a CSV of
 100 Jira test cases goes into a **Pinecone** index through OpenAI embeddings, and an n8n
@@ -1551,9 +1626,7 @@ chapter_11_RAG_Implementation/00_NAIVE_RAG/
     └── 01_Naive_RAG - Complete Test Cases.json     # 20 nodes: one document per row
 ```
 
-The corpus is evenly spread across six categories at 10 cases each (Authentication, Email
-validation, Password and boundaries, Navigation and usability, Password recovery, Sessions
-and Remember me), 56 negative scenarios to 44 positive.
+The CSV contains 100 cases across ten categories, ten per category. For example, email validation and password recovery each have their own rows and expected results.
 
 Stack: Pinecone index `airagnew`, namespace `wingify-login-v2`, embeddings from
 `text-embedding-3-large`, answers from `gpt-5-mini`.
@@ -1633,7 +1706,18 @@ same vocabulary.
 > in every editor. Both workflows handle it, `Extract CSV Rows` with `enableBOM: true` and
 > the Code node with `replace(/^﻿/, '')`. In Python it is `encoding="utf-8-sig"`.
 
+</details>
+
 ### Chapter 12: QABuddy, Hybrid RAG for QA
+
+![Keyword and vector search converge on ranked evidence.](docs/book/images/chapter-12.webp)
+
+A ticket ID, a stack-trace fragment and a natural-language description can refer to the same incident. Keyword ranking helps preserve exact identifiers. Dense retrieval finds passages expressed in different words. QABuddy combines those rankings, reranks candidates, and attaches source references to the answer. [QABuddy architecture and evaluation](chapter_12_RAG_QA_BuddyAI/README.md) · [Qdrant hybrid queries](https://qdrant.tech/documentation/concepts/hybrid-queries/)
+
+**Investigate a failed login.** Start with the sample CI login ticket, then look for corroboration in the Jenkins logs. Follow the retrieval trace to see whether each source was available to the generator. An empty top-k result tells you which passages were returned. To establish that a test does not exist, check the relevant catalog directly. [Sample ticket](chapter_12_RAG_QA_BuddyAI/data/01_JIRA_Tickets/QAB-101_CI_login_IP_block.md) · [Logs](chapter_12_RAG_QA_BuddyAI/data/06_Jenkins_Logs/) · [Golden questions](chapter_12_RAG_QA_BuddyAI/eval/golden.yaml)
+
+<details>
+<summary>Search design, evaluation results and deployment</summary>
 
 **Concept:** QABuddy.ai is a self-hosted RAG over everything a QA team owns: the Selenium
 and Playwright frameworks, 500 test cases, Jira bugs, the PRD, meeting notes, Lucid charts
@@ -1657,7 +1741,7 @@ cd AITesterBlueprint4x/chapter_12_RAG_QA_BuddyAI
 The two framework repos are git submodules; `run.sh` fetches them if you cloned without
 `--recurse-submodules`.
 
-![QABuddy answering an RCA question with citations](chapter_12_RAG_QA_BuddyAI/docs/rca-answer.png)
+![QABuddy answering an RCA question with citations](docs/book/images/lab-12-rca-answer.webp)
 
 #### Five decisions
 
@@ -1733,7 +1817,7 @@ Every retriever finds the answer somewhere in the top 6; they differ in how high
 it. "Is testLoginPositiveVWO flaky?" puts ticket QAB-102 at **#31 by meaning but #2 by
 keyword**: a method name is a string, not a concept.
 
-![Retrieval trace: dense, BM25, RRF and rerank for every candidate](chapter_12_RAG_QA_BuddyAI/docs/retrieval-trace.png)
+![Retrieval trace: dense, BM25, RRF and rerank for every candidate](docs/book/images/lab-12-retrieval-trace.webp)
 
 #### Top-k cannot prove absence
 
@@ -1761,7 +1845,18 @@ What is left: [`Todo_List.md`](chapter_12_RAG_QA_BuddyAI/Todo_List.md) is the ph
 [`PENDING_TASKS.md`](chapter_12_RAG_QA_BuddyAI/PENDING_TASKS.md) breaks the open work into 24
 prioritised tasks, each with a "done when".
 
+</details>
+
 ### Chapter 13: MCP Basics
+
+![An MCP client discovers tools, resources and prompts on a server.](docs/book/images/chapter-13.webp)
+
+Suppose an assistant needs the highest-priority login tests. How does it discover the operation, know which inputs are valid and obtain the records? The Model Context Protocol gives the host a client connection to a server that advertises its capabilities. A **tool** performs an operation, a **resource** exposes readable context, and a **prompt** provides a reusable interaction template. [Course notes](chapter_13_MCP_Basics/MCP_Inspector.md) · [MCP server concepts](https://modelcontextprotocol.io/docs/learn/server-concepts)
+
+**Inspect before invoking.** For a catalog search, identify the tool's name, input schema and returned fields. Then identify which catalog material could instead be read by URI. These choices become two working servers in the next chapter.
+
+<details>
+<summary>Protocol roles and QA use cases</summary>
 
 **Concept:** MCP (Model Context Protocol) is an open standard that connects AI applications
 (Claude Code, Codex, Cursor, Windsurf, Kiro) to external systems (Jira, Slack, Playwright,
@@ -1836,14 +1931,25 @@ Chapter 14 builds two of them.
 - **Q: Should my feature be a tool, a resource or a prompt?** A: A tool if it does something, a resource if it only provides context to read, a prompt if it is a recipe a person starts on purpose.
 - **Q: What's the gotcha?** A: The model chooses tools by reading their names and descriptions. Vague or overlapping tools make it pick the wrong one, so tool design matters as much as the code behind it.
 
+</details>
+
 ### Chapter 14: MCP Servers by Vibe Coding
+
+![Two MCP servers expose test cases and QA skills to a client.](docs/book/images/chapter-14.webp)
+
+The two servers answer different questions. “Which Heatmaps tests should I run first?” targets the TestCreator catalog of 5,000 cases. “Which skill helps me design a test?” targets TestSkill Finder's library of 100 skills. Even a well-formed request produces the wrong *kind* of result if the client picks the wrong catalog. [TestCreator tools](chapter_14_MCP_Create_VIBE/testcase-creator-mcp/README.md) · [TestSkill Finder tools](chapter_14_MCP_Create_VIBE/testskill-finder-mcp/README.md)
+
+**Check one ranked answer.** Pick a module, request its top tests and inspect how the ranking code orders two of them. Then trace a skill query through the separate search implementation. You can test both retrieval decisions against known records before involving an assistant. [Test ranking](chapter_14_MCP_Create_VIBE/testcase-creator-mcp/src/tc_mcp/ranking.py) · [Skill search](chapter_14_MCP_Create_VIBE/testskill-finder-mcp/src/tsf_mcp/search.py)
+
+<details>
+<summary>Server tools, resources, search and client setup</summary>
 
 This chapter builds two MCP servers by talking to Claude Code, from first prompt to pushed code:
 **TestCreator MCP** turns a 5,000-row test case CSV into 21 tools, and **TestSkill Finder MCP**
 lets any LLM search and use a library of 100 QA agent skills. Every prompt is in
 [`02_prompt.md`](chapter_14_MCP_Create_VIBE/02_prompt.md).
 
-![TestCreator MCP: 5,000 test cases, 21 tools, top tests, smoke suites and Gherkin](chapter_14_MCP_Create_VIBE/assets/testcase-creator-hero.png)
+![TestCreator MCP: 5,000 test cases, 21 tools, top tests, smoke suites and Gherkin](docs/book/images/lab-14-testcase-creator-hero.webp)
 
 **Concept:** TestCreator MCP (TC MCP) is an MCP server, built with FastMCP 4.1, that turns a
 5,000-row VWO test case CSV into 21 tools any MCP client can call. You can find tests by
@@ -1989,7 +2095,7 @@ shows browsers a "how to connect" page. Stopping the tunnel takes the URL offlin
 
 #### TestSkill Finder MCP: 100 QA skills for any LLM
 
-![TestSkill Finder MCP: 100 QA skills, find the right skill, use it from any LLM](chapter_14_MCP_Create_VIBE/assets/testskill-finder-hero.png)
+![TestSkill Finder MCP: 100 QA skills, find the right skill, use it from any LLM](docs/book/images/lab-14-testskill-finder-hero.webp)
 
 **Concept:** TestSkill Finder MCP serves a folder of 100 agent skills (each a `SKILL.md` with
 YAML frontmatter and instructions) to any MCP client. It searches them by keyword or by a
@@ -2013,7 +2119,7 @@ npx @modelcontextprotocol/inspector --transport http --server-url http://127.0.0
 - **64 were added** in the same format: 18 more STLC skills, plus packs for Cypress (8), API (6), performance (6), security (6), LLM evaluation (7), AI agents (5), MCP (5) and automation (3).
 - The full list is in [`CATALOG.md`](chapter_14_MCP_Create_VIBE/testskill-finder-mcp/skills/CATALOG.md).
 
-![STLC Skill Map: the 7 phases the lifecycle skills follow](chapter_14_MCP_Create_VIBE/assets/stlc-skill-map.png)
+![STLC Skill Map: the 7 phases the lifecycle skills follow](docs/book/images/lab-14-stlc-skill-map.webp)
 
 ```mermaid
 flowchart LR
@@ -2108,11 +2214,33 @@ above are pinned in tests, so a change to the scoring that breaks them fails the
 | [`assets/`](chapter_14_MCP_Create_VIBE/assets/) | Three hand-drawn images rendered with Codex, with the briefs used to render them |
 | [`learnings/2026-10-10-skill-library-mcp.md`](learnings/2026-10-10-skill-library-mcp.md) | How the skill finder was built: parallel writers, golden queries, sync safety |
 
+</details>
+
+[Back to contents](#contents)
+
+## Part IV · Python and browser agents
+
+Move from an assertion you can check by hand to a multi-agent browser run. At each step, keep the evidence needed to review a verdict.
+
 ### Chapter 15: Python and PyTest
+
+![A Python function produces a value that an assertion checks.](docs/book/images/chapter-15.webp)
+
+Start with a question whose answer you can predict. Exercise 46 reads three strings, converts them to integers, branches on comparisons and prints the largest number. Try 10, 12 and 11. Then try two equal maxima and inspect the use of `>=`. You have just designed a normal case and a boundary case for a small program. [Find the maximum](chapter_15_Python_PyTest/ex_06_Conditions/46.py)
+
+**Turn a prediction into a test.** Follow the numbered labs below from values and loops through functions, collections, classes, exceptions and packages. In the final pytest lab, `test_179.py` deliberately includes two passing comparisons and one failing comparison. Read the failing line and the values pytest reports. That distinction between an observed value and an expected one returns in the evaluation chapters. [Pytest exercise](chapter_15_Python_PyTest/ex_18_OOPs_Python/12_PyTest/test_179.py) · [How pytest reports assertions](https://docs.pytest.org/en/stable/how-to/assert.html)
+
+<details>
+<summary>Numbered Python labs, code examples and pytest exercises</summary>
+
+Jump to the [exercise map](#the-exercises-so-far), [conditions](#conditions-ex_06), [functions](#functions-ex_10), [collections](#lists-ex_14), [classes](#classes-and-objects-ex_18), [exceptions](#exceptions-ex_18) or [pytest](#pytest-basics-ex_18).
 
 **Concept:** Python foundations for testers, as small numbered scripts you run one by one:
 printing, comments, keywords, identifiers, literals, variables, data types, user input,
-operators and conditions, before moving on to PyTest.
+operators, conditions, `match`, loops, functions, scope, decorators, type conversion,
+lambdas, lists, tuples, sets, `map` and `filter`, dictionaries, classes, constructors,
+encapsulation, inheritance, polymorphism, abstraction, static members, exceptions, the `os`
+module and packages, then PyTest and installing packages with pip or uv.
 
 **Why:** everything from here on (FastMCP in chapter 14, CrewAI, LangChain, LangGraph, DeepEval)
 is Python, so the basics have to be automatic first.
@@ -2135,6 +2263,30 @@ printf '10\n12\n11\n' | python3 ex_06_Conditions/46.py     # prints 12
 | [`ex_04_Literals_DT_UI_BF/`](chapter_15_Python_PyTest/ex_04_Literals_DT_UI_BF/) | 19-30 | data types, user input (`input()`), built-in functions (`max`, `min`, `pow`, `abs`, `len`), strings and `+`, binary/octal/hex/complex literals, escape sequences, raw strings, two practice tasks |
 | [`ex_05_Operators/`](chapter_15_Python_PyTest/ex_05_Operators/) | 31-43 | arithmetic, comparison, logical, power, `+=` and friends, ternary, membership (`in`), the `math` module |
 | [`ex_06_Conditions/`](chapter_15_Python_PyTest/ex_06_Conditions/) | 44-46 | `if`/`else`, nested `if`, `if`/`elif`/`else` |
+| [`ex_07_Match/`](chapter_15_Python_PyTest/ex_07_Match/) | 47-49 | `match`/`case`, `\|` alternatives, the `_` wildcard, tuple patterns that capture values |
+| [`ex_08_Loops/`](chapter_15_Python_PyTest/ex_08_Loops/) | 50-54 | `for` loops, `range(start, stop, step)`, counting down, looping over test ids |
+| [`ex_09_While_loop/`](chapter_15_Python_PyTest/ex_09_While_loop/) | 55-64 | `while`, `break`, `continue`, `pass`, the loop `else`, nested loops, even and odd filters |
+| [`ex_10_Functions/`](chapter_15_Python_PyTest/ex_10_Functions/) | 64-79 | `def` and calling, parameters vs arguments, the four function types, `return`, default and keyword arguments, multiple return values, `*args` |
+| [`ex_11_Functions_Global/`](chapter_15_Python_PyTest/ex_11_Functions_Global/) | 80-82 | local vs global scope, `NameError` outside a function, nested functions, shadowing |
+| [`ex_12_Decorator_TypeConversion/`](chapter_15_Python_PyTest/ex_12_Decorator_TypeConversion/) | 83-89 | decorators: the wrapper pattern, `@` syntax, before and after steps around a UI test, a timing decorator, stacking two decorators; type conversion with `int()` and `type()` |
+| [`ex_13_Lambda_Exp/`](chapter_15_Python_PyTest/ex_13_Lambda_Exp/) | 90-92 | `lambda` vs `def`, lambdas with one, two and three parameters, a ternary inside a lambda, calling a lambda on the spot |
+| [`ex_14_LIST_TUPLE/`](chapter_15_Python_PyTest/ex_14_LIST_TUPLE/) | 93-102 | lists: indexing, mixed types, changing items, `append`, `extend`, `insert`, `remove`, `pop`, `clear`, `copy`, `index`, `count`, nested lists, `max`/`min`/`sum`; tuples: immutability, one-item tuples, converting with `list()` and `tuple()`, `len`, `in`, looping over a tuple |
+| [`ex_15_SET/`](chapter_15_Python_PyTest/ex_15_SET/) | 103-109 | sets: duplicates removed, `set()` from a list or tuple, the empty set, `add`, `remove`, union `\|`, intersection `&`, difference `-`, set comprehensions, `frozenset` |
+| [`ex_16_Map_Filters/`](chapter_15_Python_PyTest/ex_16_Map_Filters/) | 110-115 | `map()` with a named function and with a lambda, `filter()` for even numbers, PASS results and non-empty strings |
+| [`ex_17_Dict/`](chapter_15_Python_PyTest/ex_17_Dict/) | 116-120 | dictionaries: read, change and `del` by key, `.items()`, `in`, nested dicts, a list of dicts, `dict(zip(keys, values))`, comparing dicts |
+| [`ex_18_OOPs_Python/01_Class_Python/`](chapter_15_Python_PyTest/ex_18_OOPs_Python/01_Class_Python/) | 121-122 | classes: attributes and methods, `self`, the four method shapes (args or not, return or not), building objects, object vs object reference |
+| [`ex_18_OOPs_Python/02_Construtor/`](chapter_15_Python_PyTest/ex_18_OOPs_Python/02_Construtor/) | 123-130 | constructors: `__init__`, why a method needs `self`, default vs parameterized, the `TypeError` for missing arguments, `input()` inside `__init__`, a `Calc` class |
+| [`ex_18_OOPs_Python/03_Instance_Variables/`](chapter_15_Python_PyTest/ex_18_OOPs_Python/03_Instance_Variables/) | 131 | global, class and local names side by side: `g`, `self.i` and `l` |
+| [`ex_18_OOPs_Python/04_Encapsulation/`](chapter_15_Python_PyTest/ex_18_OOPs_Python/04_Encapsulation/) | 132-138 | public, `_protected` and `__private`, name mangling, credentials from `.env` with `python-dotenv`, private data and private methods behind public methods |
+| [`ex_18_OOPs_Python/05_Inheritance/`](chapter_15_Python_PyTest/ex_18_OOPs_Python/05_Inheritance/) | 139-145 | single, multiple, multilevel, hierarchical and hybrid inheritance, method resolution order (MRO), a `BaseTest` whose `__init__` and `setup()` every test class reuses |
+| [`ex_18_OOPs_Python/06_Polymorphism/`](chapter_15_Python_PyTest/ex_18_OOPs_Python/06_Polymorphism/) | 146-151 | overloading (the last `def` wins, default parameters instead), overriding `run()` in `LoginTest` and `APITest` |
+| [`ex_18_OOPs_Python/07_Abstraction/`](chapter_15_Python_PyTest/ex_18_OOPs_Python/07_Abstraction/) | 152-156 | `ABC` and `@abstractmethod`, abstract classes with a constructor and with a shared concrete method, a `Car` built from `Engine` and `GearBox`, a test case that must implement browser and Excel steps |
+| [`ex_18_OOPs_Python/08_Static_Keyword/`](chapter_15_Python_PyTest/ex_18_OOPs_Python/08_Static_Keyword/) | 157-158 | class attributes shared by every object, `@staticmethod`, calling utilities like `ExcelReader.readExcelFile()` without building an object |
+| [`ex_18_OOPs_Python/09_Exceptions/`](chapter_15_Python_PyTest/ex_18_OOPs_Python/09_Exceptions/) | 159-173 | the common errors (`NameError`, `ZeroDivisionError`, `TypeError`, `ValueError`, `IndexError`, `SyntaxError`), `try`/`except`, one `except` per error, a tuple of errors, `finally`, catching `requests` errors, `raise`, a custom exception class, `FileNotFoundError` while reading `test.json` |
+| [`ex_18_OOPs_Python/10_OS_Module/`](chapter_15_Python_PyTest/ex_18_OOPs_Python/10_OS_Module/) | 174-176 | `os.name`, `getcwd`, `listdir`, `remove`, `rename`, a make, write, check and clean up script, reading `TOKEN` with `os.getenv` |
+| [`ex_18_OOPs_Python/11_Package/`](chapter_15_Python_PyTest/ex_18_OOPs_Python/11_Package/) | 177 | a `package/` folder with `__init__.py` and two modules, `from package import ...`, next to a plain `normal_dir/` |
+| [`ex_18_OOPs_Python/12_PyTest/`](chapter_15_Python_PyTest/ex_18_OOPs_Python/12_PyTest/) | test_178-179 | `test_` files and functions, `assert`, a passing and a failing test, `@pytest.mark.reg`, plus [`PyTest.cheatSheet.md`](chapter_15_Python_PyTest/ex_18_OOPs_Python/12_PyTest/PyTest.cheatSheet.md) |
+| [`ex_18_OOPs_Python/13_PIP/`](chapter_15_Python_PyTest/ex_18_OOPs_Python/13_PIP/) | image | pip vs uv: installing, virtual environments, `requirements.txt` vs `pyproject.toml` and `uv.lock` |
 
 ```mermaid
 flowchart LR
@@ -2143,15 +2295,36 @@ flowchart LR
     C --> D["ex_04<br/>data types, input(),<br/>built-ins, strings"]
     D --> E["ex_05<br/>operators"]
     E --> F["ex_06<br/>if, elif, else"]
-    F --> G["Next: PyTest"]
+    F --> H["ex_07<br/>match-case"]
+    H --> I["ex_08<br/>for and range()"]
+    I --> J["ex_09<br/>while, break,<br/>continue, pass"]
+    J --> K["ex_10<br/>functions, return,<br/>arguments, *args"]
+    K --> L["ex_11<br/>scope: local,<br/>global, nested"]
+    L --> M["ex_12<br/>decorators,<br/>type conversion"]
+    M --> N["ex_13<br/>lambda"]
+    N --> O["ex_14<br/>lists and tuples"]
+    O --> P["ex_15<br/>sets, frozenset"]
+    P --> Q["ex_16<br/>map and filter"]
+    Q --> R["ex_17<br/>dictionaries"]
+    R --> S["ex_18<br/>classes, constructors,<br/>encapsulation, inheritance,<br/>polymorphism, abstraction,<br/>static"]
+    S --> T["ex_18<br/>exceptions, os module,<br/>packages"]
+    T --> G["ex_18<br/>PyTest basics,<br/>pip and uv"]
 
     classDef src fill:#57606a,stroke:#24292f,color:#fff
     classDef ai fill:#1f6feb,stroke:#0b3d91,color:#fff
     classDef gate fill:#bf8700,stroke:#7a5600,color:#fff
+    classDef pack fill:#8250df,stroke:#4a1f8f,color:#fff
     classDef out fill:#2da44e,stroke:#0f5323,color:#fff
     class A,B src
     class C,D ai
-    class E,F gate
+    class E,F,H gate
+    class I,J pack
+    class K,L ai
+    class M,N pack
+    class O,P,R gate
+    class Q pack
+    class S ai
+    class T gate
     class G out
 ```
 
@@ -2438,37 +2611,2537 @@ else:
 - **Q: Is there a shortcut for the largest of three?** A: Yes, the built-in `max(num1, num2, num3)` from ex_04. It is left commented out in `46.py` so you write the logic by hand first.
 - **Q: What's the gotcha?** A: Ties. Swap `>=` for `>` in `46.py` and the inputs 5, 5, 1 print 1: neither 5 beats the other, so both checks fail and `else` prints `num3`. `>=` handles the tie.
 
-### Chapters 16-21: coming next
+#### Match-case (ex_07)
 
-Chapters 13-15 have landed (above). The other folders are in place, each holding a `.gitkeep`
-until its content lands. After RAG, the course moves to giving LLMs tools (MCP), then the agent frameworks, then measuring whether any
-of it works.
+**Concept:** `match` compares one value against a list of `case` patterns and runs the first
+one that fits. `|` joins alternatives, `_` catches everything else, and a pattern such as
+`(x, 0)` can unpack a tuple into names. It needs Python 3.10 or newer.
+
+**Why:** a long `if`/`elif` chain that checks one variable against fixed values (a day number,
+an HTTP status code) reads better as a table of cases.
 
 ```mermaid
-flowchart LR
-    RAG["Ch 10-12<br/>RAG"] --> MCP["Ch 13-14<br/>MCP"]
-    MCP --> PY["Ch 15<br/>Python + PyTest"]
-    PY --> AG["Ch 16-18<br/>Agent frameworks"]
-    AG --> EV["Ch 19-21<br/>LLM evaluation"]
+flowchart TD
+    S["status = 900"] --> M{"match status"}
+    M -->|"200 or 201"| OK["Request successful"]
+    M -->|400| BR["Bad request"]
+    M -->|401| UA["Unauthorized"]
+    M -->|500| SE["Server error"]
+    M -->|"_ anything else"| UN["Unknown status<br/>900 lands here"]
 
     classDef src fill:#57606a,stroke:#24292f,color:#fff
     classDef ai fill:#1f6feb,stroke:#0b3d91,color:#fff
     classDef gate fill:#bf8700,stroke:#7a5600,color:#fff
     classDef out fill:#2da44e,stroke:#0f5323,color:#fff
-    class RAG src
-    class MCP,AG ai
-    class PY gate
-    class EV out
+    classDef bad fill:#cf222e,stroke:#82071e,color:#fff
+    class S src
+    class M gate
+    class OK out
+    class BR,UA,SE bad
+    class UN ai
 ```
 
-| Chapter | Topic | Folder |
+```python
+# 48.py: one value against fixed cases, | means "or", _ catches the rest
+status = 900
+
+match status:
+    case 200 | 201:
+        print("Request successful")
+    case 400:
+        print("Bad request")
+    case 401:
+        print("Unauthorized")
+    case 500:
+        print("Server error")
+    case _:
+        print("Unknown status")     # Unknown status
+
+# 49_Multiple.py: patterns can unpack a tuple, and x and y capture the values
+point = (10, 20)
+
+match point:
+    case (0, 0):
+        print("Origin")
+    case (0, y):
+        print("Y-axis:", y)         # (0, 7) would print Y-axis: 7
+    case (x, 0):
+        print("X-axis:", x)
+    case (x, y):
+        print("Point:", x, y)       # Point: 10 20
+```
+
+| | `if` / `elif` | `match` |
 |---|---|---|
-| 16 | AI Agents with CrewAI | `chapter_16_AI_Agent_Crew_AI/` |
-| 17 | AI Agents with LangChain | `chapter_17_AI_Agent_LangChain/` |
-| 18 | AI Agents with LangGraph | `chapter_18_AI_Agent_LangGraph/` |
-| 19 | LLM Evaluation | `chapter_19_LLM_Eval/` |
-| 20 | DeepEval Basics | `chapter_20_DeepEval_Basics/` |
-| 21 | DeepEval Framework | `chapter_21_DeepEval_Framework/` |
+| Best for | ranges and mixed conditions (`age >= 21`, `a and b`) | one value against fixed values or shapes |
+| "Either of" | `day == 6 or day == 7` | `case 6 \| 7:` (`47.py`) |
+| Default branch | `else:` | `case _:` |
+| Unpacking | by hand: `point[0]`, `point[1]` | in the pattern: `case (x, y):` |
+| Python version | any | 3.10+ |
+
+**Q&A - why use this?**
+- **Q: When do I reach for `match` instead of `if`/`elif`?** A: When one variable is compared with fixed values, like the day number in `47.py` or the status code in `48.py`. For a range such as `age >= 21`, stay with `if`, or add a guard to the case: `case n if n >= 21:`.
+- **Q: What does `case _:` do?** A: It is the wildcard: it matches anything, so it plays the part of `else`. Python checks cases from top to bottom and stops at the first match, so `_` goes last.
+- **Q: What's the gotcha?** A: A bare name in a case captures, it does not compare. `case code:` matches every value and stores it in `code`, and if other cases follow, Python refuses to run: `SyntaxError: name capture 'code' makes remaining patterns unreachable`. To compare with a constant, write the literal (`case 200:`) or a dotted name (`case HTTPStatus.OK:`).
+
+#### For loops and range() (ex_08)
+
+**Concept:** A `for` loop runs its block once for each item in a sequence.
+`range(start, stop, step)` makes a sequence of numbers: it begins at `start`, stops before
+`stop`, and moves by `step`.
+
+**Why:** testing is full of "do this N times": run test cases 1 to 5, try every browser, feed
+every row of test data.
+
+```mermaid
+flowchart LR
+    R["range(1, 6, 2)"] --> N{"Next value<br/>below 6?"}
+    N -->|"Yes: i = 1, 3, 5"| B["print(i)"]
+    B -->|"i + 2"| N
+    N -->|"No: 7 is not below 6"| E["Loop ends"]
+
+    classDef src fill:#57606a,stroke:#24292f,color:#fff
+    classDef ai fill:#1f6feb,stroke:#0b3d91,color:#fff
+    classDef gate fill:#bf8700,stroke:#7a5600,color:#fff
+    classDef out fill:#2da44e,stroke:#0f5323,color:#fff
+    class R src
+    class N gate
+    class B ai
+    class E out
+```
+
+| Call | Values | Where |
+|---|---|---|
+| `range(10)` | 0 to 9 | `53_For_Negative.py`, prints "Hello World!" 10 times |
+| `range(0, 10, 1)` | 0 to 9 | `51_Loop.py`, the same with every argument spelled out |
+| `range(3, 5)` | 3, 4 | `51_For_Variants.py` |
+| `range(1, 6, 2)` | 1, 3, 5 | `50_Loop.py` |
+| `range(10, 1, -1)` | 10 down to 2 | `53_For_Negative.py`, commented out |
+| `range(1, 10, -1)` | nothing | `53_For_Negative.py`, commented out |
+
+```python
+# 50_Loop.py: start at 1, stop before 6, step 2
+for i in range(1, 6, 2):
+    print(i)            # 1, 3, 5
+
+# 51_For_Variants.py: the stop value is never included
+for i in range(3, 5):
+    print(i)            # 3, 4
+
+# 53_For_Negative.py: count down with a negative step
+for i in range(10, 1, -1):
+    print(i)            # 10, 9, ... 2
+
+# 54_Test.py: the tester's loop
+for test_id in range(1, 6):
+    print("Running the test case : ", test_id)   # Running the test case :  1 ... 5
+```
+
+**Q&A - why use this?**
+- **Q: When do I use `for` and when `while`?** A: `for` when you know what to loop over: a count, a list, the rows of a file. `while` when you loop until something changes and can't know the number of rounds up front (ex_09).
+- **Q: Why does `range(1, 6)` stop at 5?** A: The stop value is excluded, so `range(1, 6)` has exactly 6 - 1 = 5 values. That is what the "end-1" comment in `50_Loop.py` means.
+- **Q: What's the gotcha?** A: The step direction. `range(1, 10, -1)` is empty, because you can't count down from 1 to 10, so the body never runs and you get no error either. To count down, start high: `range(10, 1, -1)`.
+
+#### While, break, continue and pass (ex_09)
+
+**Concept:** A `while` loop repeats as long as its condition is `True`. Inside any loop,
+`break` leaves the loop, `continue` jumps to the next round, `pass` does nothing (a
+placeholder), and the loop's `else` block runs only when the loop ends without `break`.
+
+**Why:** you don't always know the count up front: retry until a page loads, poll until a job
+finishes, stop at the first failure.
+
+```mermaid
+flowchart TD
+    C{"Condition True?<br/>count < 5"} -->|Yes| BODY["Loop body"]
+    BODY --> K{"Which keyword?"}
+    K -->|continue| C
+    K -->|break| OUT["Leave the loop<br/>skip else"]
+    K -->|"none or pass"| UPD["count = count + 1"]
+    UPD --> C
+    C -->|No| ELSE["else block<br/>runs only without break"]
+    ELSE --> AFTER["Code after the loop"]
+    OUT --> AFTER
+
+    classDef ai fill:#1f6feb,stroke:#0b3d91,color:#fff
+    classDef gate fill:#bf8700,stroke:#7a5600,color:#fff
+    classDef out fill:#2da44e,stroke:#0f5323,color:#fff
+    classDef bad fill:#cf222e,stroke:#82071e,color:#fff
+    class C,K gate
+    class BODY,UPD,ELSE ai
+    class OUT bad
+    class AFTER out
+```
+
+Despite the folder name, most of these scripts use `for`: `break`, `continue`, `pass` and
+`else` work the same way in both loops.
+
+| Keyword | What it does | File | Output |
+|---|---|---|---|
+| `break` | leaves the loop now | `58_IQ.py`, stop at 3 | 1 2 |
+| `continue` | skips the rest of this round | `59_IQ_Continue.py`, skip 3 | 1 2 4 5 |
+| `pass` | nothing, it only fills a block | `62_Pass.py`, print only 5 or 6 | 5 6 |
+| loop `else` | runs when no `break` happened | `61_Misc.py`, look for 5 in `[2, 4, 6]` | 5 not found |
+
+```python
+# 55_While.py: the condition is checked before every round
+count = 0
+while count < 5:
+    print("Count is ", count)    # Count is  0 ... Count is  4
+    count = count + 1            # remove this line and the loop never ends
+
+# 58_IQ.py and 59_IQ_Continue.py: break stops, continue skips
+for i in range(1, 6):
+    if i == 3:
+        break
+    print(i)                     # 1, 2
+
+for i in range(1, 6):
+    if i == 3:
+        continue
+    print(i)                     # 1, 2, 4, 5
+
+# 61_Misc.py: the loop's else runs only when no break happened
+for number in [2, 4, 6]:
+    if number == 5:
+        break
+else:
+    print("5 not found")         # 5 not found
+```
+
+The rest of the folder: `60_Loop.py` nests one `for` inside another (2 x 3 = 6 pairs, the
+shape of browsers x test cases), `63_Even.py` prints the even numbers from 0 to 100 with `%`,
+and `64_Continue.py` prints the odd numbers below 10 by skipping the even ones with `continue`.
+
+**Q&A - why use this?**
+- **Q: When do I need `while` instead of `for`?** A: When the number of rounds depends on something that changes inside the loop: retry until a page loads, poll until a job is done. `56_Whioe.py` runs test ids 0 to 9 with `while` only to show the pattern; a `for` over `range(10)` is shorter.
+- **Q: Why would I ever write `pass`?** A: Python needs at least one statement in every block. `pass` fills an `else`, a function or a class you haven't written yet, as in `62_Pass.py`, without changing what the code does.
+- **Q: What's the gotcha?** A: The infinite loop. If nothing in the body changes the condition (drop `count = count + 1` from `55_While.py`), `while` never stops; press Ctrl+C. And the loop `else` does not mean "the loop didn't run": it runs whenever the loop ends without `break`, even over an empty list.
+
+#### Functions (ex_10)
+
+**Concept:** A function is a named, reusable block of code: you define it once with `def` and
+call it as often as you like. Parameters are the names in the `def` line, arguments are the
+values you pass in the call, and `return` sends a result back to the caller.
+
+**Why:** tests repeat the same steps (log in, build a payload, check a response), and a
+function keeps each step in one place, so one fix lands everywhere.
+
+`65_Fn.py` makes the split: `print()` and `input()` are functions too, built into Python;
+everything you write with `def` is user-defined. `76.AllFn.py` walks through all four types
+in one file.
+
+```mermaid
+flowchart TD
+    Q1{"Takes input?<br/>parameters"} -->|No| Q2{"Gives a value back?<br/>return"}
+    Q1 -->|Yes| Q3{"Gives a value back?<br/>return"}
+    Q2 -->|No| T1["Type 1: greet()<br/>68_Type1.py prints Hello"]
+    Q2 -->|Yes| T2["Type 2: msg = greet()<br/>69_Type2.py returns 'Hi'"]
+    Q3 -->|No| T3["Type 3: sum_of_two(4, 5)<br/>70_Type3.py prints 4 5"]
+    Q3 -->|Yes| T4["Type 4: result = sum_of_two(4, 5)<br/>71_Type4.py returns 9"]
+
+    classDef ai fill:#1f6feb,stroke:#0b3d91,color:#fff
+    classDef gate fill:#bf8700,stroke:#7a5600,color:#fff
+    classDef out fill:#2da44e,stroke:#0f5323,color:#fff
+    class Q1,Q2,Q3 gate
+    class T1,T3 ai
+    class T2,T4 out
+```
+
+| Way to pass arguments | Definition | Call | Output | File |
+|---|---|---|---|---|
+| Positional | `def greet(name)` | `greet("pramod")` | Hi pramod | `67_Arg_Para.Fn.py` |
+| Default | `def greet_with_default_param(name="QA")` | `greet_with_default_param()` | Hi, QA | `72_Default.Fn.py` |
+| Keyword | `def display_information(name, role)` | `display_information(role="QA3", name="Pramod3")` | Name : Pramod3, role is QA3 | `74_Fn_Keyword_Arg.py` |
+| Any number (`*args`) | `def make_pizza(*toppings)` | `make_pizza("tomato")` | ('tomato',) | `79_Ex.py` |
+| From user input | `def say_your_name(name)` | `say_your_name(user_input)` | Hi, Pramod | `75_UI.Fn.py` |
+
+```python
+# 71_Type4.py: parameters in, a value out
+def sum_of_two(a, b):
+    return a + b
+
+result = sum_of_two(4, 5)
+print(result)                         # 9
+
+# 77_IQ.py: defaults fill whatever the call leaves out
+def sum_three(a=1, b=1, c=1):
+    return a + b + c
+
+print(sum_three())                    # 3
+print(sum_three(1, 2))                # 4
+print(sum_three(b=67, a=10, c=45))    # 122, keyword order doesn't matter
+
+# 73_Fn_Mul_Returb.py: return several values, unpack them in one line
+def math_operations(a, b):
+    return a + b, a - b, a * b
+
+sum_result, diff_result, mul_result = math_operations(3, 4)   # 7, -1, 12
+
+# 78_Infinite_Arg.py and 79_Ex.py: *args packs any number of arguments into a tuple
+def make_pizza(*toppings):
+    print(toppings)
+
+make_pizza("cheese", "corn")          # ('cheese', 'corn')
+make_pizza("tomato")                  # ('tomato',)
+```
+
+**Q&A - why use this?**
+- **Q: Parameter or argument, which is which?** A: The parameter is the name in the `def` line (`name` in `def greet(name)`), the argument is the value in the call (`"pramod"` in `greet("pramod")`). `67_Arg_Para.Fn.py` also passes `3.14`: Python doesn't check types, the function takes whatever you send.
+- **Q: When do I `return` instead of `print`?** A: `print` shows a value and throws it away. `return` hands it back so the caller can store, compare or assert on it. Test helpers almost always return: `assert sum_of_two(4, 5) == 9` only works because Type 4 returns.
+- **Q: What's the gotcha?** A: A function without `return` gives back `None`. In `79_Ex.py`, `pramod = make_pizza("cheese", "corn")` prints the tuple, but `pramod` itself is `None`. The order rules are strict too: in a call, keyword arguments come after positional ones (`f(a=1, 2)` is a `SyntaxError`), and in a `def`, parameters with defaults come after those without.
+
+#### Scope: local, global and nested (ex_11)
+
+**Concept:** Scope decides where a name can be seen. A variable created inside a function is
+local and disappears when the function returns. One created at the top of the file is global,
+so every function can read it. A nested function can read the variables of the function
+around it.
+
+**Why:** scope stops one function's temporary variables from clobbering another's, which is
+what lets every function have its own `result` or `count`.
+
+When Python meets a name, it searches four places in order and uses the first hit (the LEGB
+rule):
+
+```mermaid
+flowchart LR
+    L["Local<br/>the current function"] -->|not found| E["Enclosing<br/>the outer function"]
+    E -->|not found| G["Global<br/>top of the file"]
+    G -->|not found| B["Built-in<br/>print, len, max"]
+    B -->|not found| X["NameError"]
+
+    classDef src fill:#57606a,stroke:#24292f,color:#fff
+    classDef ai fill:#1f6feb,stroke:#0b3d91,color:#fff
+    classDef gate fill:#bf8700,stroke:#7a5600,color:#fff
+    classDef pack fill:#8250df,stroke:#4a1f8f,color:#fff
+    classDef bad fill:#cf222e,stroke:#82071e,color:#fff
+    class L ai
+    class E pack
+    class G gate
+    class B src
+    class X bad
+```
+
+`81_ScopreFn.py` puts it as an analogy: `public_toilet` is global, so both `home()` and
+`stranger()` can use it, while `private_toilet` is local to `home()`, so `stranger()` can't.
+The file only defines the two functions; add `home()` and `stranger()` calls at the bottom to
+see the output.
+
+```python
+# 80_Fn.py: globals are readable inside a function, locals stay inside it
+pb_global_b = 12
+
+def my_function():
+    pb_a = 10
+    print(pb_a)          # 10
+    print(pb_global_b)   # 12
+
+print(pb_global_b)       # 12
+# print(pb_a)            # NameError: name 'pb_a' is not defined
+my_function()
+
+# 82_Nested_Fn.py: an inner function reads the enclosing scope, unless it shadows the name
+def outer_function():
+    var1 = 30
+
+    def inner_function():
+        print(var1)      # 30, found in outer_function
+
+    def inner_function2():
+        var1 = 100       # a new local var1; outer's var1 is still 30
+        print(var1)      # 100
+
+    inner_function()
+    inner_function2()
+
+outer_function()
+```
+
+| Inside a function you... | A global name | An enclosing function's name |
+|---|---|---|
+| read it | works | works |
+| assign to it | creates a new local, the outer one is untouched | creates a new local, the outer one is untouched |
+| assign and change the outer one | declare `global count` first | declare `nonlocal n` first |
+
+**Q&A - why use this?**
+- **Q: Why can a function read a global but not change it?** A: Reading searches outward through LEGB. Assigning creates a local in the current function instead, so the global stays as it was. To change the global, declare `global count` first; for the enclosing function's variable, use `nonlocal`.
+- **Q: Should I use globals in test code?** A: For read-only constants such as `BASE_URL`, yes. Shared values that tests change make the result depend on run order. Pass values in as arguments and return results instead; PyTest fixtures, coming next, do that for you.
+- **Q: What's the gotcha?** A: `UnboundLocalError`. With `count = 0` at the top of the file, `def bump(): count = count + 1` fails with `cannot access local variable 'count' where it is not associated with a value`. The assignment makes `count` local for the whole function, so the read on the right finds nothing yet. Add `global count`, or better, pass the value in and return it.
+
+#### Decorators (ex_12)
+
+**Concept:** A decorator is a function that takes another function and hands back a new one,
+`wrapper`, which runs extra steps before and after the original. Writing `@before_after_ui_test`
+above `def test_ui()` is short for `test_ui = before_after_ui_test(test_ui)`.
+
+**Why:** the same setup and teardown (start the browser, log, time the test, quit) surrounds
+every test, and a decorator writes it once instead of calling `start()` and `end()` by hand
+around each test, the way `86_No_Decp.py` does.
+
+```mermaid
+flowchart LR
+    D["@before_after_ui_test<br/>def test_ui()"] -->|"test_ui = before_after_ui_test(test_ui)"| W["test_ui now<br/>points to wrapper"]
+    W -->|"test_ui()"| B["Before the TC<br/>code execute!"]
+    B --> F["func()<br/>the original test_ui"]
+    F --> A["After the TC Done"]
+
+    classDef src fill:#57606a,stroke:#24292f,color:#fff
+    classDef ai fill:#1f6feb,stroke:#0b3d91,color:#fff
+    classDef gate fill:#bf8700,stroke:#7a5600,color:#fff
+    classDef pack fill:#8250df,stroke:#4a1f8f,color:#fff
+    class D src
+    class W gate
+    class B,A pack
+    class F ai
+```
+
+| File | Shows | Output |
+|---|---|---|
+| `83_Deco.py` | a plain function, before any decorator | Hi |
+| `86_No_Decp.py` | the problem: `start()`, `test_ui()` and `end()` called by hand | 5 lines, the test in the middle |
+| `84_Deco_Imp.py` | `@add_security` puts on the helmet before `drive_ola_scooter()` and takes it off after | 5 lines, the ride in the middle |
+| `85_Dec_New.py` | the same pattern around a UI test | Before the TC code execute! / Hi, I am testing a UI Test / After the TC Done |
+| `87_Time_Log.py` | `@time_decorator` stacked on `@print_logs` | Total Time Take by Func ->  2.005... (the `time.sleep(2)` plus the logging) |
+| `88_Multip_Decor.py` | two decorators on one function | Decorator 1 / Decorator 2 / Hello! |
+
+```python
+# 85_Dec_New.py: the wrapper runs extra steps around the test
+def before_after_ui_test(func):
+    def wrapper():
+        print("Before the TC code execute!")
+        func()
+        print("After the TC Done")
+    return wrapper          # the function itself: no (), and not inside wrapper
+
+@before_after_ui_test       # same as: test_ui = before_after_ui_test(test_ui)
+def test_ui():
+    print("Hi, I am testing a UI Test")
+test_ui()                   # Before the TC code execute! / Hi, I am testing a UI Test / After the TC Done
+
+# 88_Multip_Decor.py: stacked decorators, the top one is the outer wrapper
+def decorator1(func):
+    def wrapper():
+        print("Decorator 1")
+        func()
+    return wrapper
+def decorator2(func):
+    def wrapper():
+        print("Decorator 2")
+        func()
+    return wrapper
+
+@decorator1
+@decorator2
+def say_hello():
+    print("Hello!")
+say_hello()                 # Decorator 1 / Decorator 2 / Hello!
+```
+
+[`Decorators as Gift Wrap.pdf`](chapter_15_Python_PyTest/ex_12_Decorator_TypeConversion/Decorators%20as%20Gift%20Wrap.pdf)
+tells the same story as a picture book: the function is the gift, the decorator is the wrapping.
+
+**Q&A - why use this?**
+- **Q: When do I reach for a decorator?** A: When the same steps wrap many functions: open and close a browser, log the start and end, time a test, retry a flaky call. PyTest is full of them: `@pytest.fixture` and `@pytest.mark.smoke` are decorators.
+- **Q: In what order do stacked decorators run?** A: Top to bottom. Python applies them bottom-up (`say_hello = decorator1(decorator2(say_hello))`), so the top one is the outermost wrapper and prints first. In `87_Time_Log.py` that is why the timer also counts the logging around the test.
+- **Q: What's the gotcha?** A: `return wrapper` belongs to the outer function, with no parentheses. Indent it into `wrapper` and the decorator returns `None`, so `test_ui()` fails with `TypeError: 'NoneType' object is not callable`; write `return wrapper()` and the test runs once while it is being decorated. Also, these wrappers take no arguments: decorate `def test_login(user)` and the call fails with `TypeError: before_after_ui_test.<locals>.wrapper() takes 0 positional arguments but 1 was given`. Real decorators use `def wrapper(*args, **kwargs)` and `@functools.wraps(func)`.
+
+#### Type conversion (ex_12)
+
+**Concept:** Type conversion turns a value of one type into another: `int("10")` gives the
+number 10, `str(10)` gives the text `'10'`. `89_TypeConversion.py` shows `type()` before and
+after, and lists the converters: `int()`, `str()`, `float()`, `bool()`, `list()`, `tuple()`,
+`set()`, `dict()` and `complex()`.
+
+**Why:** `input()`, CSV files, environment variables and command-line arguments all hand you
+text, so you convert before you do math or compare with a number.
+
+```mermaid
+flowchart LR
+    S["'10'<br/>str"] -->|"int()"| I["10<br/>int"]
+    S -->|"float()"| F["10.0<br/>float"]
+    I -->|"str()"| S
+    S -->|"bool()"| B["True<br/>any non-empty text"]
+    T["'3.7'<br/>str"] -->|"int()"| X["ValueError"]
+    T -->|"float() then int()"| I3["3"]
+
+    classDef src fill:#57606a,stroke:#24292f,color:#fff
+    classDef ai fill:#1f6feb,stroke:#0b3d91,color:#fff
+    classDef gate fill:#bf8700,stroke:#7a5600,color:#fff
+    classDef out fill:#2da44e,stroke:#0f5323,color:#fff
+    classDef bad fill:#cf222e,stroke:#82071e,color:#fff
+    class S,T src
+    class I,F,I3 ai
+    class B gate
+    class X bad
+```
+
+| Call | Result | Why |
+|---|---|---|
+| `int("10")` | `10` | text that looks like a whole number |
+| `int(3.9)` | `3` | `int()` chops the decimals, it never rounds; `round(3.9)` is 4 |
+| `int("3.7")` | `ValueError: invalid literal for int() with base 10: '3.7'` | go through float first: `int(float("3.7"))` is 3 |
+| `float("10")` | `10.0` | |
+| `str(10)` | `'10'` | anything can become text |
+| `bool("")`, `bool(0)` | `False` | empty and zero are False |
+| `bool("False")` | `True` | any non-empty text is True |
+| `list("abc")` | `['a', 'b', 'c']` | text splits into characters |
+| `tuple([1, 2, 3])` | `(1, 2, 3)` | |
+| `set([1, 1, 2, 2])` | `{1, 2}` | duplicates drop out |
+| `dict([("a", 1), ("b", 2)])` | `{'a': 1, 'b': 2}` | pairs become key: value |
+| `complex(2, 3)` | `(2+3j)` | |
+
+```python
+# 89_TypeConversion.py: same name, new type
+a = "10"
+print(type(a))          # <class 'str'>
+a = int(a)
+print(type(a))          # <class 'int'>
+
+# implicit vs explicit: Python mixes numbers for you, never text and numbers
+print(10 + 2.5)         # 12.5, the 10 becomes 10.0 on its own
+# print("10" + 5)       # TypeError: can only concatenate str (not "int") to str
+print(int("10") + 5)    # 15
+
+# the tester's version: every value from a CSV file is text
+row = {"qty": "5"}
+print(row["qty"] == 5)  # False, no error, the assert just fails
+assert int(row["qty"]) == 5
+```
+
+**Q&A - why use this?**
+- **Q: When do I convert?** A: Whenever a value comes from outside your code. `input()`, CSV files, `os.environ` and `sys.argv` always give a `str`, so convert before math or comparison.
+- **Q: Implicit or explicit, what's the difference?** A: Implicit is Python converting for you, and it only does that between numbers: `10 + 2.5` turns 10 into 10.0. Explicit is you calling `int()`, `str()` and friends. Python never converts between text and numbers by itself.
+- **Q: What's the gotcha?** A: Comparing text with a number doesn't crash: `"5" == 5` is just `False`, so the assert fails with no hint about types. And `bool("False")` is `True`, because `bool()` only asks whether the value is empty.
+
+#### Lambda expressions (ex_13)
+
+**Concept:** A lambda is a one-line function without a name: `lambda num: num*3` does the same
+job as `def triple_number(num): return num*3`. The parameters go before the colon, and the one
+expression after it is the return value.
+
+**Why:** some functions are too small to deserve a `def`, mostly when you hand a function to
+another one, like the `key` for `sorted()` or the rule for `filter()`.
+
+```mermaid
+flowchart LR
+    D["def triple_number(num):<br/>return num*3"] -->|"same job"| L["lambda num: num*3"]
+    L --> P["num<br/>parameters before the colon"]
+    L --> E["num*3<br/>one expression, returned"]
+    L --> U["sorted(key=...)<br/>filter(), map()"]
+
+    classDef src fill:#57606a,stroke:#24292f,color:#fff
+    classDef ai fill:#1f6feb,stroke:#0b3d91,color:#fff
+    classDef gate fill:#bf8700,stroke:#7a5600,color:#fff
+    classDef out fill:#2da44e,stroke:#0f5323,color:#fff
+    class D src
+    class L gate
+    class P,E ai
+    class U out
+```
+
+| File | Lambda | Call | Output |
+|---|---|---|---|
+| `90_Lambda.py` | `lambda num: num*3` | `result(3)` | 9 |
+| `91_Ex.py` | `lambda a, b: a * b` | `mul_l(3, 4)` | 12 |
+| `91_Ex.py` | `lambda a, b, c: a + b + c` | `op_f(3, 4, 5)` | 12 |
+| `92_UI_Lambda.py` | `lambda num: "Even" if num % 2 == 0 else "Odd"` | you type 7 | Odd |
+| `92_UI_Lambda.py` | `lambda: math.pow(int(input(...)), 2)` | you type 3 | 9.0 |
+
+```python
+# 90_Lambda.py: the same function, written two ways
+def triple_number(num):
+    return num*3
+
+result = lambda num: num*3
+print(triple_number(3), result(3))                          # 9 9
+
+# 92_UI_Lambda.py: a ternary inside a lambda, and a lambda called on the spot
+check_even_odd_f = lambda num: "Even" if num % 2 == 0 else "Odd"
+print(check_even_odd_f(7))                                  # Odd
+print((lambda num: "Even" if num % 2 == 0 else "Odd")(8))   # Even
+
+# where lambdas earn their place: as an argument to another function
+tests = [{"id": "TC2", "priority": 3}, {"id": "TC1", "priority": 1}, {"id": "TC3", "priority": 2}]
+ordered = sorted(tests, key=lambda t: t["priority"])
+print([t["id"] for t in ordered])                           # ['TC1', 'TC3', 'TC2']
+print(list(filter(lambda n: n % 2 == 0, [1, 2, 3, 4])))     # [2, 4]
+```
+
+**Q&A - why use this?**
+- **Q: When do I use a lambda instead of `def`?** A: When the function is one expression and you pass it straight to another function: `sorted(key=...)`, `filter()`, `map()`. If you give it a name and reuse it, as `90_Lambda.py` does to compare the two styles, a `def` is clearer, and PEP 8 says the same.
+- **Q: What can go inside a lambda?** A: Exactly one expression, which is also the return value. A ternary fits (`"Even" if num % 2 == 0 else "Odd"`), but assignments, loops, `return` and several statements don't.
+- **Q: What's the gotcha?** A: `math.pow()` always returns a float, so `92_UI_Lambda.py` prints 9.0 for 3, not 9; use `num ** 2` to keep an int. And an `input()` prompt with no trailing space or `\n` runs into the answer, which is why its output reads `Enter the numberOdd`.
+
+#### Lists (ex_14)
+
+**Concept:** A list is an ordered collection you can change, written in square brackets:
+`[1, 2, 3]`, or mixed like `[1, True, "Pramod", 12.34]` in `93_List.py`. Every item has an
+index that starts at 0, and list methods add, remove, find and reorder items in place.
+
+**Why:** test data comes in groups (test ids, URLs, CSV rows, the items expected in a cart),
+and a list keeps them in order and lets you loop over them.
+
+```mermaid
+flowchart LR
+    L["my_list = [1, 2, 3]<br/>index 0, 1, 2"] --> ADD["Add<br/>append, extend, insert"]
+    L --> REM["Take out<br/>remove, pop, clear"]
+    L --> FIND["Find<br/>index, count, in"]
+    L --> ORD["Reorder<br/>sort, reverse"]
+    L --> CP["Copy<br/>copy()"]
+
+    classDef src fill:#57606a,stroke:#24292f,color:#fff
+    classDef ai fill:#1f6feb,stroke:#0b3d91,color:#fff
+    classDef gate fill:#bf8700,stroke:#7a5600,color:#fff
+    classDef pack fill:#8250df,stroke:#4a1f8f,color:#fff
+    classDef out fill:#2da44e,stroke:#0f5323,color:#fff
+    classDef bad fill:#cf222e,stroke:#82071e,color:#fff
+    class L src
+    class ADD out
+    class REM bad
+    class FIND ai
+    class ORD gate
+    class CP pack
+```
+
+| Method | Example from the files | Result | Gives back |
+|---|---|---|---|
+| `append(x)` | `my_list.append(4)` | `[1, 2, 3, 4]` | `None` |
+| `extend(xs)` | `my_list.extend([7, 8, 10, 9])` | `[1, 2, 3, 4, 5, 7, 8, 10, 9]` | `None` |
+| `insert(i, x)` | `my_list.insert(1, "Dutta")` | `[1, 'Dutta', 2, ...]`, length 10 | `None` |
+| `remove(x)` | `my_list.remove("Amit")` | the first `'Amit'` is gone | `None` |
+| `pop()`, `pop(i)` | `squares.pop()`, then `squares.pop(1)` | removes 25, then 4 | the item |
+| `clear()` | `squares.clear()` | `[]` | `None` |
+| `copy()` | `my_copy_list = my_list.copy()` | a separate list | the new list |
+| `index(x)` | `numbers.index(20)` | `1`, the first match | a number |
+| `count(x)` | `numbers.count(20)` | `2` | a number |
+
+`sort()` and `reverse()` work the same way: they change the list in place and give back `None`.
+
+```python
+# 95_List_All_Fn.py: append adds one item, extend adds each item of a list
+my_list = [1, 2, 3]
+my_list.append(4)
+my_list.append(5)
+my_list.extend([7, 8, 10, 9])
+print(my_list)                  # [1, 2, 3, 4, 5, 7, 8, 10, 9]
+my_list.insert(1, "Dutta")
+print(len(my_list))             # 10
+
+# copy() builds a second list, so changing the copy leaves the original alone
+my_copy_list = my_list.copy()
+my_copy_list.remove("Dutta")
+print(my_list)                  # [1, 'Dutta', 2, 3, 4, 5, 7, 8, 10, 9]
+print(my_copy_list)             # [1, 2, 3, 4, 5, 7, 8, 10, 9]
+
+# 96_List_Ex.py: pop() hands back what it removes
+squares = [1, 4, 9, 16, 25]
+print(squares.pop())            # 25
+print(squares.pop(1))           # 4
+print(squares)                  # [1, 9, 16]
+
+# 97_IQ.py: find, count, a nested list, and the number built-ins
+numbers = [10, 20, 30, 20, 40]
+print(numbers.index(20), numbers.count(20))       # 1 2
+matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+print(matrix[1][2])                               # 6: row 1, then column 2
+print(max(numbers), min(numbers), sum(numbers))   # 40 10 120
+```
+
+**Q&A - why use this?**
+- **Q: `append` or `extend`?** A: `append` adds its argument as one item, `extend` adds each item inside it. `[1, 2, 3].append([7, 8])` gives `[1, 2, 3, [7, 8]]` (length 4), while `extend([7, 8])` gives `[1, 2, 3, 7, 8]` (length 5). The comment in `95_List_All_Fn.py` says extend appends a new list, but it really unpacks it.
+- **Q: Why `copy()` instead of `b = my_list`?** A: `=` only adds a second name for the same list, so `b.append(4)` changes `my_list` too. `copy()` builds a separate list, which is why removing `"Dutta"` from `my_copy_list` leaves `my_list` alone.
+- **Q: What's the gotcha?** A: Methods that change the list give back `None` (only `pop()` returns something), so `x = my_list.append(4)` leaves `x` as `None`. Indexes stop at `len - 1`: `my_list[6]` in `93_List.py` raises `IndexError: list index out of range`. And despite the comment in `94_List_IQ.py`, `range()` gives a `range` object, not a list: `list(range(1, 5))` is `[1, 2, 3, 4]`.
+
+#### Tuples (ex_14)
+
+**Concept:** A tuple is like a list in round brackets, `(1, 2, 3)`, except it can't change once
+it's made: no assigning, appending or removing. A one-item tuple needs a trailing comma: `(3,)`.
+
+**Why:** values that must stay fixed for the whole run, like the base URLs in
+`100_LIST_TUPle.py`, are safer in a tuple, because code that tries to change one fails loudly.
+
+```mermaid
+flowchart LR
+    T["API_URLSs<br/>tuple, fixed"] -->|"list(t)"| L["list<br/>can change"]
+    L -->|"tuple(l)"| T
+    T -.->|"t[0] = 12"| X["TypeError: 'tuple' object<br/>does not support item assignment"]
+
+    classDef ai fill:#1f6feb,stroke:#0b3d91,color:#fff
+    classDef gate fill:#bf8700,stroke:#7a5600,color:#fff
+    classDef bad fill:#cf222e,stroke:#82071e,color:#fff
+    class T gate
+    class L ai
+    class X bad
+```
+
+| | List | Tuple |
+|---|---|---|
+| Brackets | `[1, 2, 3]` | `(1, 2, 3)` |
+| Change an item | `my_list[0] = "Pramod"` works (`94_List_IQ.py`) | `my_tuple[0] = 12` raises `TypeError` (`98_Tuple.py`) |
+| Methods | 11, from `append` to `sort` | 2: `count` and `index` |
+| One item | `[3]` | `(3,)`; `(3)` is just the int 3 |
+| Empty | `list()` or `[]` | `tuple()` or `()` |
+| Use for | data that grows or changes | fixed values: URLs, browser names, expected rows |
+
+```python
+# 98_Tuple.py: a tuple can't change (the file stops at this line on purpose)
+my_tuple = (1, 2, 3)
+# my_tuple[0] = 12    # TypeError: 'tuple' object does not support item assignment
+
+# 99_Mix_Tuple.py: mixed types, and the comma that makes a one-item tuple
+info = ("Pramod", 34, True, 9.8)
+single = (3,)
+print(type(single))   # <class 'tuple'>; without the comma, (3) is an int
+
+# 100_LIST_TUPle.py: fixed URLs in a tuple, converted to a list when you need to edit
+API_URLSs = ("https://sdet.live/python0x", "https://awesomeqa.com", "https://thetestingacademy.com")
+print(API_URLSs[0])   # https://sdet.live/python0x
+
+# 101_Tuple.py repeats this conversion on its own
+my_tuple = ("tta.com", "sdet.live")
+my_api_list = list(my_tuple)
+my_api_list.append("awesomeqa.com")
+print(my_api_list)    # ['tta.com', 'sdet.live', 'awesomeqa.com']
+print(tuple(), list())  # () []
+
+# 102_Example.py: len, in and for work on a tuple just like on a list
+cities = ("London", "Paris", "Los Angeles", "Tokyo")
+print(len(cities), "Paris" in cities, "New Delhi" in cities)   # 4 True False
+ENV_API_URLS = tuple(["abc.com/get", "xyz.com/post", "qwe.com/put"])
+for c in ("red", "green", "blue"):
+    print(c)          # red, green, blue, one per line
+```
+
+**Q&A - why use this?**
+- **Q: When do I pick a tuple over a list?** A: When the values are fixed for the whole run: base URLs, supported browsers, a row of expected data. A tuple says "don't change this", and Python enforces it.
+- **Q: How do I change a tuple if I really have to?** A: Convert it: `list(my_tuple)` gives a list you can edit, as `100_LIST_TUPle.py` does, and `tuple(my_list)` turns it back.
+- **Q: What's the gotcha?** A: `(3)` is not a tuple, it's the int 3 in brackets; the comma makes the tuple: `(3,)`. And `98_Tuple.py` never reaches its second `print`, because the assignment raises `TypeError: 'tuple' object does not support item assignment` first.
+
+#### Sets and frozensets (ex_15)
+
+**Concept:** A set is an unordered collection of unique items in curly braces: `{1, 2, 3, 3}`
+prints `{1, 2, 3}`. It has no index, so instead of asking "what's at position 0?" you ask "is
+this in it?" and combine sets with each other. A `frozenset` is a set that can't change.
+
+**Why:** removing duplicates and comparing two groups (the tests you expected vs the tests that
+ran, the browsers required vs the browsers covered) are one line each with a set.
+
+```mermaid
+flowchart LR
+    A["a = {1, 2, 3}"] & B["b = {3, 4, 5}"] --> U["union<br/>everything in either<br/>{1, 2, 3, 4, 5}"]
+    A & B --> I["intersection<br/>only what's in both<br/>{3}"]
+    A & B --> D["difference a - b<br/>in a, not in b<br/>{1, 2}"]
+    A & B --> S["symmetric difference<br/>in one, not both<br/>{1, 2, 4, 5}"]
+
+    classDef src fill:#57606a,stroke:#24292f,color:#fff
+    classDef ai fill:#1f6feb,stroke:#0b3d91,color:#fff
+    classDef gate fill:#bf8700,stroke:#7a5600,color:#fff
+    classDef pack fill:#8250df,stroke:#4a1f8f,color:#fff
+    classDef out fill:#2da44e,stroke:#0f5323,color:#fff
+    class A,B src
+    class U out
+    class I ai
+    class D gate
+    class S pack
+```
+
+| Operation | Operator | Method | `a = {1, 2, 3}`, `b = {3, 4, 5}` |
+|---|---|---|---|
+| Union | `a \| b` | `a.union(b)` | `{1, 2, 3, 4, 5}` |
+| Intersection | `a & b` | `a.intersection(b)` | `{3}` |
+| Difference | `a - b` | `a.difference(b)` | `{1, 2}` |
+| Symmetric difference (not in the files yet) | `a ^ b` | `a.symmetric_difference(b)` | `{1, 2, 4, 5}` |
+
+```python
+# 103_SET.py and 104_SET.py: duplicates vanish, set() dedupes a list
+print({1, 2, 3, 3})                    # {1, 2, 3}
+print(set([45.2, 33, 33, 45, 21]))     # {33, 21, 45, 45.2}: no promised order
+
+# 105_IQ.py: an empty set needs set(); add() and remove() change it in place
+empty = set()
+print(type(empty))                     # <class 'set'>; {} would be a dict
+mixed = {1, "QA", True, 3.5}
+print(len(mixed))                      # 3: True == 1, so True counts as a duplicate
+mixed.add(10)
+mixed.remove(10)
+
+# 106_SET_UNION_Intersection.py: combine two sets
+a = {1, 2, 3}
+b = {3, 4, 5}
+print(a | b, a & b, a - b)             # {1, 2, 3, 4, 5} {3} {1, 2}
+
+# 108_IQ.py: a set comprehension
+print({x ** 2 for x in range(5)})      # {0, 1, 4, 9, 16}
+
+# 109_FrozenSET.py: a set that can't change
+fset = frozenset([1, 2, 3, 3])
+print(fset)                            # frozenset({1, 2, 3})
+# fset.add(4)    # AttributeError: 'frozenset' object has no attribute 'add'
+
+# the tester's version: which expected tests never ran?
+expected = {"TC1", "TC2", "TC3"}
+ran = {"TC1", "TC3"}
+print(expected - ran)                  # {'TC2'}
+```
+
+**Q&A - why use this?**
+- **Q: When do I reach for a set?** A: To drop duplicates (`set(list1)` in `104_SET.py`) or to compare two groups: `expected - ran` lists the tests that never ran, `a & b` the items in both. `x in my_set` also stays fast on big collections, where `x in my_list` checks every item.
+- **Q: Set or frozenset?** A: `frozenset` when the group must stay fixed, or when it has to be a dict key or an item inside another set. A normal set can't be either, because it can change: `{{1, 2}: "x"}` raises `TypeError: unhashable type: 'set'`.
+- **Q: What's the gotcha?** A: `{}` is an empty dict, not a set (and the comment in `104_SET.py` calls `{}` parenthesis; they're curly braces), which is why `105_IQ.py` uses `set()`. Sets have no index and no promised order: `my_set[0]` raises `TypeError`, and sets of strings, like the ones in `105_IQ.py` and `107_IQ.py`, can print in a different order on each run. `107_IQ.py` keeps both `"TheTestingAcademy"` and `"TheTestingAcademy."`, because the trailing dot makes them different strings. And `remove()` raises `KeyError` for a missing item, while `discard()` does nothing.
+
+#### Map and filter (ex_16)
+
+**Concept:** `map(fn, items)` calls `fn` on every item and gives back the results; `filter(fn, items)`
+keeps only the items where `fn` returns something truthy. Both hand back a lazy iterator, which is
+why every file wraps them in `list()`.
+
+**Why:** turning one list into another (milliseconds into seconds) or narrowing it down (only the
+PASS results) takes one line instead of a loop with an `append`.
+
+```mermaid
+flowchart LR
+    IN["response_times_ms<br/>[1200, 1500, 1800]"] -->|"map(lambda x: x/1000, ...)"| M["[1.2, 1.5, 1.8]<br/>same count, new values"]
+    R["test_results<br/>PASS, FAIL, PASS, SKIP, FAIL"] -->|"filter(lambda x: x == 'PASS', ...)"| F["['PASS', 'PASS']<br/>fewer items, same values"]
+
+    classDef src fill:#57606a,stroke:#24292f,color:#fff
+    classDef ai fill:#1f6feb,stroke:#0b3d91,color:#fff
+    classDef out fill:#2da44e,stroke:#0f5323,color:#fff
+    class IN,R src
+    class M ai
+    class F out
+```
+
+| File | Call | Output |
+|---|---|---|
+| `110_Map.py` | `list(map(sq, numbers))` | `[1, 4, 9, 16, 25]` |
+| `111_IQ.py` | `list(map(upper_case, name))` | `['PRAMOD', 'DUTTA', 'QA', 'LUCKY']` |
+| `112_IQ.py` | `list(map(lambda x:x/1000, response_times_ms))` | `[1.2, 1.5, 1.8]` |
+| `113_Filter.py` | `list(filter(even_num, nums))` | `[2, 4, 6]` |
+| `114_REAL.py` | `list(filter(lambda x: x == "PASS", test_results))` | `['PASS', 'PASS']` |
+| `115_REAL_IQ.py` | `list(filter(non_empty, names))` | `['QA', 'Automation', 'Tester']` |
+
+```python
+# 110_Map.py: map calls sq on every number, so the loop goes away
+numbers = [1, 2, 3, 4, 5]
+def sq(x):
+    return x**2
+print(list(map(sq, numbers)))                            # [1, 4, 9, 16, 25]
+
+# 112_IQ.py: a lambda instead of a named function
+response_times_ms = [1200, 1500, 1800]
+print(list(map(lambda x: x/1000, response_times_ms)))    # [1.2, 1.5, 1.8]
+
+# 113_Filter.py: keep the items where the function returns True
+nums = [1, 2, 3, 4, 5, 6]
+def even_num(x):
+    return x%2==0
+print(list(filter(even_num, nums)))                      # [2, 4, 6]
+
+# 114_REAL.py: the tester's version
+test_results = ["PASS", "FAIL", "PASS", "SKIP", "FAIL"]
+print(list(filter(lambda x: x == "PASS", test_results))) # ['PASS', 'PASS']
+
+# 115_REAL_IQ.py does this with a helper; None as the function keeps truthy items, so "" goes
+names = ["QA", "", "Automation", "", "Tester"]
+print(list(filter(None, names)))                         # ['QA', 'Automation', 'Tester']
+
+# the same jobs as list comprehensions
+print([x/1000 for x in response_times_ms])               # [1.2, 1.5, 1.8]
+print([r for r in test_results if r == "PASS"])          # ['PASS', 'PASS']
+```
+
+**Q&A - why use this?**
+- **Q: `map` or `filter`?** A: `map` when every item turns into a new value (as many out as in), `filter` when you keep some items unchanged (the same number or fewer out). `112_IQ.py` maps 3 times into 3 seconds; `114_REAL.py` filters 5 results down to 2.
+- **Q: What does it replace?** A: The loop-and-append pattern that `110_Map.py` keeps as a comment. A list comprehension does the same job and reads left to right, so many Python developers prefer it: `[x/1000 for x in response_times_ms]` or `[r for r in test_results if r == "PASS"]`.
+- **Q: What's the gotcha?** A: Both return a one-shot iterator, not a list: `print(map(...))` shows `<map object at 0x...>`, and a second `list()` over the same object gives `[]`. In `115_REAL_IQ.py`, `return None` only works because `None` is falsy (`return False` says what it means), and `non_empty = list(...)` reuses the function's name, so the function is gone after that line.
+
+#### Dictionaries (ex_17)
+
+**Concept:** A dictionary stores key-value pairs in curly braces: `{"name": "Aman", "role": "SDET"}`.
+You read and change a value by its key, not by position, and a value can be anything, including
+a list or another dict.
+
+**Why:** JSON API responses, config files and test-data rows are all key-value data, so a dict is
+the shape most of your test data arrives in.
+
+```mermaid
+flowchart LR
+    SL["student_list<br/>a list"] -->|"[0]"| S1["student_infor1<br/>a dict"]
+    S1 -->|"['name']"| N["'Pramod'"]
+    S1 -->|"['address']"| AD["address<br/>a dict inside the dict"]
+    AD -->|"['office_address']"| O["'KA'"]
+
+    classDef src fill:#57606a,stroke:#24292f,color:#fff
+    classDef ai fill:#1f6feb,stroke:#0b3d91,color:#fff
+    classDef gate fill:#bf8700,stroke:#7a5600,color:#fff
+    classDef out fill:#2da44e,stroke:#0f5323,color:#fff
+    class SL src
+    class S1 ai
+    class AD gate
+    class N,O out
+```
+
+| Job | Code from the files | Result |
+|---|---|---|
+| Read | `my_dict["age"]` | `34` |
+| Change | `my_dict["role"] = "Manual Tester"` | the old value is replaced |
+| Delete | `del my_dict["age"]` | the pair is gone |
+| Check a key | `"age" in my_dict` | `False` after the `del` |
+| Loop | `for key, value in my_dict.items():` | `name Aman`, `role Manual Tester`, `exp 3` |
+| Build from two lists | `dict(zip(keys, values))` | pairs up to the shorter list |
+| Compare | `dict1 == dict2` | `True`: the order of keys doesn't matter |
+
+```python
+# 116_Dict.py: read, change, delete, loop, check a key
+my_dict = {"name": "Aman", "age": 34, "role": "SDET", "exp": 3}
+print(my_dict["age"])               # 34
+my_dict["role"] = "Manual Tester"
+del my_dict["age"]
+for key, value in my_dict.items():
+    print(key, value)               # name Aman / role Manual Tester / exp 3
+print("age" in my_dict)             # False: in checks keys, not values
+
+# 118_Dict_Multiple.py: a list of dicts, each with a dict inside
+student_list = [
+    {"name": "Pramod", "age": 67, "address": {"home_address": "ND", "office_address": "KA"}},
+    {"name": "Amit", "age": 69, "address": {"home_address": "GOA", "office_address": "KA"}},
+]
+print(student_list[0]["name"])                       # Pramod
+print(student_list[0]["address"]["office_address"])  # KA
+
+# 120_Dcit.py: zip pairs two lists and stops at the shorter one
+keys = ["name", "role", "experience", "abc"]
+values = ["Aman", "SDET", 3, 67, 90]
+print(dict(zip(keys, values)))      # {'name': 'Aman', 'role': 'SDET', 'experience': 3, 'abc': 67}
+print({"a": 1, "b": 2} == {"b": 2, "a": 1})          # True
+
+# safe reads: get() gives None, or your default, instead of a KeyError
+print(my_dict.get("age"), my_dict.get("age", 0))     # None 0
+```
+
+**Q&A - why use this?**
+- **Q: When do I reach for a dict?** A: Whenever the data has names: an API response, a config, one row of test data. `student_list[0]["address"]["office_address"]` in `118_Dict_Multiple.py` is the same path you walk through a parsed JSON response later.
+- **Q: What happens with a duplicate key?** A: The last one wins, with no error. `117.py` keeps a second `"age"` line commented out; with both live, `{"age": 65, "age": 67}` is just `{'age': 67}`. Assigning to a key that exists, as `student_infor["age"] = 100` does, replaces the value the same way.
+- **Q: What's the gotcha?** A: A missing key raises `KeyError`: reading `my_dict["age"]` after the `del` in `116_Dict.py` fails, while `my_dict.get("age")` gives `None`. `zip()` drops extras silently: `120_Dcit.py` passes 5 values for 4 keys and `90` disappears without a warning (Python 3.10+ raises instead with `zip(keys, values, strict=True)`). And `in` checks keys only: `"Aman" in my_dict` is `False`, `"Aman" in my_dict.values()` is `True`.
+
+#### Classes and objects (ex_18)
+
+**Concept:** A class is a blueprint that groups data (attributes such as `name` and `breed`) with
+behaviour (methods such as `bark()` and `talk()`). An object is one thing built from it:
+`chow = Dog()` builds a `Dog` object, and `chow` is the reference that points to it, as the
+comment at the end of `122.py` says.
+
+**Why:** Page Object Model pages, API clients and PyTest test classes are all classes, so every
+framework from here on starts with `class`.
+
+```mermaid
+flowchart LR
+    P["class Person<br/>attributes: name, id, age, email, ...<br/>methods: talk(), sleep(name), walk()"] -->|"Person()"| G["geeta"]
+    P -->|"Person()"| A["amit"]
+    P -->|"Person()"| N["navita"]
+    D["class Dog<br/>A: name, breed, height, weight<br/>B: bark(), talk()"] -->|"Dog()"| O["a Dog object<br/>in memory"]
+    CH["chow<br/>object reference"] -.->|"points to"| O
+
+    classDef src fill:#57606a,stroke:#24292f,color:#fff
+    classDef ai fill:#1f6feb,stroke:#0b3d91,color:#fff
+    classDef gate fill:#bf8700,stroke:#7a5600,color:#fff
+    classDef out fill:#2da44e,stroke:#0f5323,color:#fff
+    class P,D src
+    class G,A,N,O out
+    class CH gate
+```
+
+The methods in `121_OOps.py` follow the same four shapes as the function types in ex_10:
+
+| Method | Takes | Gives back | Comment in the file |
+|---|---|---|---|
+| `talk(self)` | nothing | nothing, it prints | |
+| `sleep(self, name)` | `name` | nothing, it prints | Arg with No Return |
+| `sleep2(self, name)` | `name` | `None`, written out | Arg with Return |
+| `method_walk_return(self)` | nothing | `"I am walking"` | No Arg with Return |
+
+```python
+# 122.py: A = attributes, B = behaviour (methods)
+class Dog:
+    name = None
+    breed = None
+    height = None
+    weight = None
+    def bark(self):
+        print("Barking")
+        # print(name)    # NameError: name 'name' is not defined
+        print(self.name)
+
+    def talk(self):
+        print("Talking")
+
+chow = Dog()        # Dog() builds the object, chow is the reference to it
+
+# the file stops here, so nothing prints; call a method to see it run
+chow.bark()         # Barking, then None: name is still the class default
+chow.name = "Chow"
+chow.bark()         # Barking, then Chow
+print(Dog.name)     # None: setting chow.name changed chow only
+
+# 121_OOps.py, trimmed: one class, many objects, each its own thing
+class Person:
+    def method_walk_return(self):   # No Arg with Return
+        return "I am walking"
+
+geeta = Person()
+amit = Person()
+print(geeta is amit, geeta.method_walk_return())    # False I am walking
+```
+
+**Q&A - why use this?**
+- **Q: What is `self`?** A: The object the method was called on. `chow.bark()` really runs `Dog.bark(chow)`, so inside `bark`, `self` is `chow`. That's why every method takes `self` first (the comment in `121_OOps.py` calls it Python's `this`), and why `Dog.bark()` with no object fails with `TypeError: Dog.bark() missing 1 required positional argument: 'self'`.
+- **Q: Why `self.name` and not `name` inside a method?** A: Attributes in the class body are not variables the method can see. The commented-out `print(name)` in `122.py` would raise `NameError: name 'name' is not defined`; `self.name` looks the name up on the object first, then on the class.
+- **Q: What's the gotcha?** A: Both files only build objects and never call a method, so they run and print nothing. And `name = None` in the class body is a class attribute, one default shared by every object: `chow.name = "Chow"` gives `chow` its own value and leaves `Dog.name` as `None`. Values that belong to each object usually get set in an `__init__` method instead.
+
+#### Constructors (ex_18)
+
+**Concept:** A constructor is the method Python calls for you when an object is built. In Python
+it is `__init__`: `Dog("chow", "mastiff")` builds the object, then runs `__init__` with `self`
+pointing at it, so each object starts with its own values.
+
+**Why:** Without one you set every attribute by hand after building the object (`ipone.model = ...`
+in `123_Create_Class.py`), and a forgotten line only shows up later as a `None`.
+
+```mermaid
+flowchart LR
+    C["Dog('chow', 'mastiff')"] --> N["Python builds<br/>an empty object"]
+    N --> I["the constructor runs<br/>self = the new object"]
+    I --> S["self.name = nameGiven<br/>self.breed = breedGiven"]
+    S --> R["chow points to<br/>the finished object"]
+    M["Dog() with no arguments"] --> E["TypeError: missing 2<br/>required positional arguments"]
+
+    classDef src fill:#57606a,stroke:#24292f,color:#fff
+    classDef ai fill:#1f6feb,stroke:#0b3d91,color:#fff
+    classDef gate fill:#bf8700,stroke:#7a5600,color:#fff
+    classDef out fill:#2da44e,stroke:#0f5323,color:#fff
+    class C,M src
+    class N,I,S ai
+    class R out
+    class E gate
+```
+
+| File | Constructor | What running it does |
+|---|---|---|
+| `123_Create_Class.py` | none, and `def talk():` has no `self` | `TypeError: MobilePhone.talk() takes 0 positional arguments but 1 was given` |
+| `124_Cons.PY` | `__init__(self)` | prints `I will be called, when obj is created!` |
+| `125_Default_Const.py` | default: no parameters except `self` | prints nothing, the file never builds a `Dog` |
+| `126_Param_Const.py` | parameterized: `nameGiven`, `breedGiven` | two dogs bark, then the last line raises `TypeError` |
+| `127_IQ.py`, `130_REAL.py` | one parameter | each object prints its own name: `bobby`, `ruks` and `gugu`, `sema` |
+| `128_IQ.user_input.py` | `__init__` asks for the values with `input()` | `Name is  Amit Age is  30 Phone is 999 occupation QA`, for those answers |
+| `128_REAL_Example.py` | default, prints `DC`; `sum`, `sub`, `mul`, `div` do the work | `12.0 8.0 20.0 5.0`, for 10 and 2 |
+
+```python
+# 126_Param_Const.py, trimmed: the arguments go straight to __init__
+class Dog:
+    def __init__(self, nameGiven, breedGiven):
+        print("Param C")
+        self.name = nameGiven
+        self.breed = breedGiven
+
+    def bark(self):
+        print("Barking! -> ", self.name)
+
+chow = Dog("chow", "mastiff")   # Param C
+chow.bark()                     # Barking! ->  chow
+desi = Dog("rancho", "desi")    # Param C
+desi.bark()                     # Barking! ->  rancho
+
+# the file's last line: this class has no default constructor
+# straydog = Dog()   # TypeError: Dog.__init__() missing 2 required positional arguments: 'nameGiven' and 'breedGiven'
+
+# one class has one __init__, so default values give you both kinds of call
+class Stray:
+    def __init__(self, nameGiven="stray", breedGiven="desi"):
+        self.name = nameGiven
+        self.breed = breedGiven
+
+print(Stray().name, Stray("chow", "mastiff").name)   # stray chow
+```
+
+**Q&A - why use this?**
+- **Q: When do I reach for a constructor?** A: When an object can't work without certain values. A Page Object Model page is the usual case: `__init__(self, driver)`, because the page can do nothing without a browser.
+- **Q: Can I have a default and a parameterized constructor together?** A: Not as two methods. There's no overloading as in Java: a second `__init__` replaces the first. Use default values, as `Stray` does above. If you write no `__init__` at all, Python supplies an empty one, which is why `MobilePhone()` works in `123_Create_Class.py`.
+- **Q: What's the gotcha?** A: `name : None` with a colon, in `130_REAL.py` and `132.Normal_Class.py`, is not `name = None`. The colon is a type annotation and creates no attribute, so `Baby.name` raises `AttributeError`; the object only gets a `name` when `__init__` sets `self.name`. And a method without `self` fails only when called: `123_Create_Class.py` builds its object fine, then `ipone.talk()` fails because Python passes the object in as the first argument.
+
+#### Variables in a class (ex_18)
+
+**Concept:** `131_IV.py` puts three kinds of name side by side: `g` lives in the module (global),
+`i` lives in the class (a class attribute, read through `self`), and `l` lives inside one method
+(local). The fourth kind, `self.name = nameGiven` in the constructors above, lives on the object
+(an instance attribute).
+
+**Why:** Where you write a name decides who can see it and how long it lives, and a wrong guess
+only shows up as an error at run time.
+
+```mermaid
+flowchart LR
+    T["talk(self)"] -->|"self.i"| OBJ["the object<br/>no i here"]
+    OBJ -->|"falls back to"| CLS["class Person<br/>i = 11"]
+    T -->|"g, no self"| GLB["the module<br/>g = 10"]
+    P["print_infor(self)"] -->|"l"| LOC["local<br/>l = 10"]
+    P -->|"self.l"| ERR["AttributeError<br/>no l on object or class"]
+
+    classDef src fill:#57606a,stroke:#24292f,color:#fff
+    classDef ai fill:#1f6feb,stroke:#0b3d91,color:#fff
+    classDef gate fill:#bf8700,stroke:#7a5600,color:#fff
+    classDef out fill:#2da44e,stroke:#0f5323,color:#fff
+    class T,P src
+    class OBJ ai
+    class CLS,GLB,LOC out
+    class ERR gate
+```
+
+| Kind | Written as | Lives on | Read it with | Lasts until |
+|---|---|---|---|---|
+| Global | `g = 10` at the top of the file | the module | `g` | the program ends |
+| Class attribute | `i = 11` in the class body | the class, shared by all objects | `self.i` or `Person.i` | the program ends |
+| Instance attribute | `self.name = nameGiven` | one object | `self.name` | the object is gone |
+| Local | `l = 10` in a method | one method call | `l`, in that method only | the method returns |
+
+```python
+# 131_IV.py: the file only defines the class, so it prints nothing; the calls at the end are added
+g = 10 # Global
+
+class Person:
+    i = 11 # Instance, Class , Attribute...property
+    def print_infor(self):
+        l = 10 # local l varaible
+        print(self.l)
+
+    def talk(self):
+        print(self.i)
+        print(g)
+
+p = Person()
+p.talk()                # 11, then 10
+p.i = 99                # p gets its own i
+print(p.i, Person.i)    # 99 11
+p.print_infor()         # AttributeError: 'Person' object has no attribute 'l'
+```
+
+**Q&A - why use this?**
+- **Q: When do I use a class attribute and when an instance attribute?** A: A class attribute for one value every object shares, such as a base URL. An instance attribute, set in `__init__`, for anything that differs per object, such as the name in `127_IQ.py`.
+- **Q: Is `i = 11` an instance variable?** A: No, although the comments in `131_IV.py` and `125_Default_Const.py` use that name for attributes in the class body. It lives on the class, and `self.i` finds it because Python checks the object first, then the class. An object gets its own copy only when you assign through it: `p.i = 99` leaves `Person.i` at 11.
+- **Q: What's the gotcha?** A: `l` and `self.l` are different names. `print_infor` sets the local `l` and then reads `self.l`, so calling it raises `AttributeError`, while `print(l)` would print 10. The file never calls that method, so it runs clean: a method's errors only appear when the method runs.
+
+#### Encapsulation (ex_18)
+
+**Concept:** Encapsulation keeps an object's data behind its own methods, so outside code asks
+`show_me_account_number()` instead of reading `__account_number` directly. Python marks the access
+level in the name: no underscore is public, `_name` is protected by convention, `__name` is private.
+
+**Why:** Anything public can be read from anywhere, which is how a password ends up on screen:
+`134_WEcap_Secure.py` loads its credentials safely, then `print(vwo_object_ref.password)` still works.
+
+```mermaid
+flowchart TD
+    OUT["Code outside the class<br/>obj = TestExample()"] -->|"obj.driver"| PUB["self.driver<br/>public"]
+    OUT -->|"obj._config"| PRO["self._config<br/>protected: it works,<br/>but the _ says don't"]
+    OUT -.->|"obj.__api__key<br/>AttributeError"| PRI["self.__api__key<br/>private: stored as<br/>_TestExample__api__key"]
+    OUT -->|"obj.show()"| SHOW["show()<br/>runs inside the class"]
+    SHOW --> PRI
+
+    classDef src fill:#57606a,stroke:#24292f,color:#fff
+    classDef ai fill:#1f6feb,stroke:#0b3d91,color:#fff
+    classDef gate fill:#bf8700,stroke:#7a5600,color:#fff
+    classDef pack fill:#8250df,stroke:#4a1f8f,color:#fff
+    classDef out fill:#2da44e,stroke:#0f5323,color:#fff
+    class OUT src
+    class PUB out
+    class PRO gate
+    class PRI pack
+    class SHOW ai
+```
+
+| Level | From `138_PPP.py` | From outside the class | What really happens |
+|---|---|---|---|
+| Public | `self.driver` | `obj.driver` works | a plain attribute |
+| Protected | `self._config` | `obj._config` works, but you shouldn't | nothing is enforced, the `_` is a convention |
+| Private | `self.__api__key` | `obj.__api__key` raises `AttributeError` | Python renames it to `_TestExample__api__key` |
+
+The folder builds up one step at a time:
+
+| File | What it adds | What's still open |
+|---|---|---|
+| `132.Normal_Class.py` | a `Car` with everything public | anyone can read or change `lambo.name` |
+| `133_WEcap.py` | a login check with the email and password written in the code | the password sits in the source and in git history |
+| `134_WEcap_Secure.py` | the same check, with the expected values read from `.env` by `load_dotenv()` | `self.password` is public, and the file prints it |
+| `135_Ecap_Better.py` | `public_pramod`, `_protected_baby`, `__private_baby`; `wife()` and `mother()` read the private one from inside | line 19 reads it from outside, so the script stops there with `AttributeError` |
+| `136_Ecap.py` | a `Bank` whose `__account_number` comes out only through a method | the caller passes `is_auth` itself, so `True` always gets in |
+| `137_REAL.py` | a `Home` with the same three levels | `mom` and `__wife` are indented inside `__init__`, so they are local functions, not methods |
+| `138_PPP.py` | private methods behind one public `work()` | `__api__key` is still a hardcoded value |
+
+To run `134_WEcap_Secure.py`, copy the template first. `.env` is git-ignored, `.env-sample` is the
+committed template, and `load_dotenv()` looks for `.env` from the script's folder upward:
+
+```bash
+# from the repo root, on a fresh clone
+cp .env-sample .env
+pip install python-dotenv
+printf 'sample\nsample_password\n' | python3 chapter_15_Python_PyTest/ex_18_OOPs_Python/04_Encapsulation/134_WEcap_Secure.py
+# Enter the vwo login email Enter the vwo login password Allowed, Login Sucess
+# sample_password
+# posix
+```
+
+```python
+# 138_PPP.py, trimmed: the three levels
+class TestExample:
+    def __init__(self):
+        self.driver = "Chrome"          # public
+        self._config = "STAG"           # protected, by convention only
+        self.__api__key = "ABC12345"    # private
+    def show(self):
+        print(f"API Key: {self.__api__key}")    # inside the class, the short name works
+
+obj = TestExample()
+print(obj.driver, obj._config)      # Chrome STAG
+obj.show()                          # API Key: ABC12345
+# print(obj.__api__key)             # AttributeError: 'TestExample' object has no attribute '__api__key'
+print(obj._TestExample__api__key)   # ABC12345: renamed, not locked
+
+# 136_Ecap.py, trimmed: the private value comes out only through a method
+class Bank:
+    def __init__(self, account_number, balance):
+        self.balance = balance                  # public
+        self.__account_number = account_number  # private
+    def show_me_account_number(self, is_auth):
+        if is_auth == True:
+            print(self.__account_number)
+        else:
+            print("Not Allowed!")
+
+icici = Bank(9876543210, 100)
+icici.show_me_account_number(False)     # Not Allowed!
+icici.show_me_account_number(True)      # 9876543210
+```
+
+**Q&A - why use this?**
+- **Q: When do I reach for `__private`?** A: For values outside code shouldn't touch (an account number, an API key) and for helper steps that only make sense inside the class, such as `__private_method1` and `__private_method2` behind the public `work()` in `138_PPP.py`.
+- **Q: Is `__private` really private?** A: No. Python renames it, which is called name mangling, so `obj._TestExample__api__key` still returns `ABC12345`. It prevents accidents, not determined access, so a real secret belongs in `.env` or a secret store, not in a class attribute.
+- **Q: What's the gotcha?** A: `load_dotenv()` does not overwrite variables that already exist, and Windows already sets `USERNAME`. So on Windows `134_WEcap_Secure.py` compares against your Windows login name and prints `Login Failed` even with the right input. Use `load_dotenv(override=True)`, or pick a key name the system doesn't use, such as `VWO_USERNAME`.
+
+#### Inheritance (ex_18)
+
+**Concept:** Inheritance lets a class reuse another class's attributes and methods:
+`class LoginTest(BaseTest)` gets `setUp()` from `BaseTest` without writing it again. The class
+in brackets is the parent (base) class, the new one is the child.
+
+**Why:** Every test needs the same setup (open a browser, log in, connect to a DB), and writing it
+once in a base class means one place to fix it.
+
+```mermaid
+flowchart TB
+    subgraph SI["Single: 139"]
+        B1["BaseTest"] --> L1["LoginTest"]
+    end
+    subgraph MI["Multiple: 140, 141"]
+        A2["APIBase"] --> T2["TestHybrid"]
+        D2["DBBase"] --> T2
+    end
+    subgraph ML["Multilevel: 142"]
+        S3["TestSuite"] --> B3["BaseTest"] --> U3["UITest"]
+    end
+    subgraph HI["Hierarchical: 143, 145"]
+        B4["BaseTest"] --> L4["LoginTest"]
+        B4 --> G4["SignupTest"]
+    end
+    subgraph HY["Hybrid: 144"]
+        B5["Base"] --> A5["A"]
+        B5 --> X5["B"]
+        A5 --> C5["C"]
+        X5 --> C5
+    end
+    SI ~~~ MI ~~~ ML ~~~ HI ~~~ HY
+
+    classDef src fill:#57606a,stroke:#24292f,color:#fff
+    classDef ai fill:#1f6feb,stroke:#0b3d91,color:#fff
+    classDef out fill:#2da44e,stroke:#0f5323,color:#fff
+    class B1,A2,D2,S3,B4,B5 src
+    class B3,A5,X5 ai
+    class L1,T2,U3,L4,G4,C5 out
+```
+
+| Type | File | Shape | In a test framework |
+|---|---|---|---|
+| Single | `139_SI.py` | one parent, one child | `LoginTest(BaseTest)` |
+| Multiple | `140_MI.py`, `141_MI_002.py` | two parents, one child | a test that needs both `APIBase` and `DBBase` |
+| Multilevel | `142_ML.py` | grandparent, parent, child | `TestSuite` -> `BaseTest` -> `UITest` |
+| Hierarchical | `143_HI.py`, `145_REAL.py` | one parent, many children | `LoginTest` and `SignupTest` share `BaseTest` |
+| Hybrid | `144_Hybrid.py` | a mix: `C(A, B)`, both from `Base` | the diamond shape |
+
+```python
+# 145_REAL.py: the child classes reuse the parent's __init__ and setup()
+class BaseTest:
+    def __init__(self, browser):
+        self.browser = browser
+    def setup(self):
+        print(f"Launching {self.browser}")
+
+class LoginTest(BaseTest):
+    def run_test(self):
+        self.setup()
+        print("Running login test...")
+
+LoginTest("chrome").run_test()      # Launching chrome / Running login test...
+
+# 141_MI_002.py: both parents have money(); the first parent listed wins
+class Father1:
+    def money(self):
+        print("F1 Money")
+class Father2:
+    def money(self):
+        print("F2 Money")
+class Child(Father2, Father1):
+    def give_money(self):
+        print("Son")
+        self.money()
+
+Child().give_money()                                # Son / F2 Money
+print([c.__name__ for c in Child.__mro__])          # ['Child', 'Father2', 'Father1', 'object']
+```
+
+**Q&A - why use this?**
+- **Q: When do I reach for inheritance?** A: When several classes share the same steps. `145_REAL.py` writes the browser launch once in `BaseTest`, and `LoginTest` and `SignupTest` only add their own `run_test()`. PyTest base classes and Page Object Model base pages work the same way.
+- **Q: With two parents, whose method runs?** A: Python follows the method resolution order (MRO): the child first, then the parents left to right, then `object`. `Child(Father2, Father1)` prints `F2 Money`; swap the order and it prints `F1 Money`. In `144_Hybrid.py` the order is `C, A, B, Base, object`, so `Base` is checked once, after both `A` and `B`.
+- **Q: What's the gotcha?** A: Private names don't carry over by their short name. `139_SI.py` gives `BaseTest` a `__driver2`; `LoginTest().driver` returns `chrome`, but `LoginTest().__driver2` raises `AttributeError`, because Python stored it as `_BaseTest__driver2`. Use a single underscore for anything child classes should use.
+
+#### Polymorphism: overloading and overriding (ex_18)
+
+**Concept:** Polymorphism means one method name doing different work. Overriding: a child class
+writes its own `run()`, replacing the parent's. Overloading: one method accepting different
+numbers of arguments, which Python does with default values, not with several `def`s.
+
+**Why:** A runner can call `t.run()` on any test object and get the right behaviour, without
+`if` checks on what kind of test it is.
+
+```mermaid
+flowchart LR
+    CALL["t.run()"] --> Q{"Which class<br/>is t?"}
+    Q -->|"BaseTest()"| BR["BaseTest.run<br/>Base test execution"]
+    Q -->|"LoginTest()"| LGR["LoginTest.run<br/>Login test execution"]
+    Q -->|"APITest()"| AR["APITest.run<br/>API test execution"]
+
+    O1["def add(self, a, b)"] -.->|"replaced by"| O2["def add(self, a, b, c=10)<br/>the last def wins"]
+
+    classDef src fill:#57606a,stroke:#24292f,color:#fff
+    classDef ai fill:#1f6feb,stroke:#0b3d91,color:#fff
+    classDef gate fill:#bf8700,stroke:#7a5600,color:#fff
+    classDef out fill:#2da44e,stroke:#0f5323,color:#fff
+    class CALL,O1 src
+    class Q gate
+    class BR,LGR,AR out
+    class O2 ai
+```
+
+| | Overloading | Overriding |
+|---|---|---|
+| Where | two methods with one name in the same class | the same method in a parent and a child |
+| Python's answer | the last `def` replaces the earlier one; use default values | the child's version runs for child objects |
+| Files | `146`-`149` | `150_MOderride.py`, `151_MOverride.py` |
+| Example | `make_http_request(url, auth=None)` in `149_IQ.py` | `LoginTest.run()` over `BaseTest.run()` |
+
+```python
+# 148_REAL_Mloading.py: the second add replaces the first, c=10 covers both calls
+class MathClass:
+    def add(self, a, b):
+        return a + b
+
+    def add(self, a, b, c=10):
+        return a + b + c
+
+obj_ref = MathClass()
+print(obj_ref.add(3, 4, 5))         # 12
+print(obj_ref.add(3.14, 4.14))      # 17.28: c is 10, not missing
+
+# 151_MOverride.py, trimmed: the same call, a different run() per class
+class BaseTest:
+    def run(self):
+        print("Base test execution")
+
+class LoginTest(BaseTest):
+    def run(self):  # overriding
+        print("Login test execution")
+
+class APITest(BaseTest):
+    def run(self):  # overriding
+        print("API test execution")
+
+for t in [BaseTest(), LoginTest(), APITest()]:
+    t.run()     # Base test execution / Login test execution / API test execution
+```
+
+**Q&A - why use this?**
+- **Q: When do I override?** A: When a child needs the same step done differently. Every test class has a `run()`, so the runner just calls `t.run()`. The files switch between classes by commenting lines in and out (`# t = LoginTest()` in `150_MOderride.py`); the loop above runs all three.
+- **Q: Does Python support overloading?** A: Not as Java does. A second `def add` replaces the first, which is why `146_MLoading.py` keeps its second version commented out. Defaults give the same effect: `say_name(self, name, lastname="Dutta")` in `147_MLoading_Default_Params.py` takes one or two names, and `make_http_request(url, auth=None)` in `149_IQ.py` works with or without auth.
+- **Q: What's the gotcha?** A: The earlier `def` is gone, not hidden. In `147_MLoading_Default_Params.py`, `say_name("Dutta")` prints `Hi, Dutta Dutta`, because the second version ran with its default last name. And an override replaces the parent's code entirely: to keep it, call `super().run()` inside the child's `run()` first.
+
+#### Abstraction (ex_18)
+
+**Concept:** Abstraction shows what a class must do and hides how. An abstract class inherits
+from `ABC` and marks methods with `@abstractmethod`: it can't be built itself, and every child
+must write those methods before it can be built.
+
+**Why:** A framework can say "every browser has a `start()`" once, and Python refuses to build a
+browser class that forgot it, instead of failing halfway through a test run.
+
+```mermaid
+flowchart TB
+    BM["BrowserManger(ABC)<br/>start(): abstract<br/>stop(): shared code"] -->|"inherits"| CB["ChromeBrowser<br/>writes start()"]
+    BM -->|"inherits"| NB["a class without start()"]
+    CB --> OK["ChromeBrowser() builds<br/>start(), then the shared stop()"]
+    NB --> ERR["TypeError when you build it:<br/>Can't instantiate abstract class"]
+    BM -.->|"BrowserManger()"| ERR
+
+    classDef src fill:#57606a,stroke:#24292f,color:#fff
+    classDef ai fill:#1f6feb,stroke:#0b3d91,color:#fff
+    classDef gate fill:#bf8700,stroke:#7a5600,color:#fff
+    classDef out fill:#2da44e,stroke:#0f5323,color:#fff
+    class BM src
+    class CB,NB ai
+    class OK out
+    class ERR gate
+```
+
+| File | Abstract class | What the child must write |
+|---|---|---|
+| `152_Abs.py` | `Animal(ABC)` with an `__init__` | `sound()`; `Dog` prints `Bark!` |
+| `153_Abs_Part1.py` | `Father(ABC)` | `loan()`; `Amit` prints `Giving the 50K loan` |
+| `154_REAL_Example.py` | `BrowserManger(ABC)`, with a shared `stop()` | `start()` only; `stop()` is inherited |
+| `155_Hide_Abs.py` | `GearBox(ABC)` and `Engine` | `setGear()`, `start()`, `stop()`; `drive()` calls all three |
+| `156_Ex.py` | `ExcelReader(ABC)` -> `Browser` | `readFromExcel()`, `startBrowser()`, `stopBrowser()` |
+
+```python
+# 154_REAL_Example.py: start() is a rule, stop() is shared code
+from abc import ABC, abstractmethod
+
+class BrowserManger(ABC):
+    @abstractmethod
+    def start(self):
+        pass
+
+    def stop(self):
+        print("Stop command, common")
+
+class ChromeBrowser(BrowserManger):
+    def start(self):
+        # t = ChromeDriver()
+        print("We are starting the chrome")
+
+tc = ChromeBrowser()
+tc.start()      # We are starting the chrome
+tc.stop()       # Stop command, common
+
+# what the rule prevents
+# BrowserManger()   # TypeError: Can't instantiate abstract class BrowserManger without an implementation for abstract method 'start'
+class FirefoxBrowser(BrowserManger):
+    pass
+# FirefoxBrowser()  # TypeError: the same error: start() was never written
+```
+
+**Q&A - why use this?**
+- **Q: When do I reach for an abstract class?** A: When several classes must offer the same steps but do them differently: Chrome and Firefox both `start()`, every test case in `156_Ex.py` must read Excel and start and stop a browser. The abstract class is the checklist, and shared code like `stop()` lives there too.
+- **Q: How is this different from inheritance?** A: Plain inheritance hands down working code; an abstract method hands down an obligation. `BrowserManger` gives `stop()` away but only names `start()`, so each child decides how to start.
+- **Q: What's the gotcha?** A: `@abstractmethod` only works in a class that inherits `ABC`. In `155_Hide_Abs.py`, `Engine` doesn't, so its abstract methods aren't checked: a `Car` without `start()` and `stop()` still builds, and calling `start()` quietly returns `None`. The check runs when you build the object, not when you define the class.
+
+#### Static members (ex_18)
+
+**Concept:** A static member belongs to the class, not to any one object. In Python that's a class
+attribute (`mentor = "PrrammodDutta"` in `157_Static.py`), shared by every object, or a
+`@staticmethod`, a method with no `self` that you call on the class itself.
+
+**Why:** Helpers like reading Excel or opening a DB connection need no per-object data, so
+`ExcelReader.readExcelFile()` can be called from any test without building an object first.
+
+```mermaid
+flowchart LR
+    CLS["class AITB<br/>mentor: one copy<br/>display2(): static, no self"] --> S1["s1 = AITB('Amit')<br/>name: Amit"]
+    CLS --> S2["s2 = AITB('Lucky')<br/>name: Lucky"]
+    S1 -.->|"reads"| CLS
+    S2 -.->|"reads"| CLS
+    TC1["TC1.runTC()"] -->|"no object needed"| EX["ExcelReader.readExcelFile()"]
+    TC1 --> DB["MYSQLDBConnection.readMySQLFile()"]
+
+    classDef src fill:#57606a,stroke:#24292f,color:#fff
+    classDef ai fill:#1f6feb,stroke:#0b3d91,color:#fff
+    classDef out fill:#2da44e,stroke:#0f5323,color:#fff
+    class CLS src
+    class S1,S2,TC1 ai
+    class EX,DB out
+```
+
+| | Instance method | `@staticmethod` |
+|---|---|---|
+| First parameter | `self`, the object | none |
+| Can read `self.name` | yes | no |
+| Call it as | `s1.display()` | `AITB.display2()` (or `s1.display2()`) |
+| Good for | behaviour that depends on the object | utilities: reading files, DB calls, formatting |
+
+```python
+# 157_Static.py, trimmed: one mentor for every object, a method with no self
+class AITB:
+    mentor = "PrrammodDutta"
+
+    def __init__(self, name):
+        self.name = name
+
+    def display(self):
+        print("Hi,", self.name, "Your Mentor is " + AITB.mentor)
+
+    @staticmethod
+    def display2():
+        print("Static Method!")
+
+s1 = AITB("Amit")
+s2 = AITB("Lucky")
+s1.display()        # Hi, Amit Your Mentor is PrrammodDutta
+s2.display()        # Hi, Lucky Your Mentor is PrrammodDutta
+AITB.display2()     # Static Method!
+
+# 158_REAL.py: test cases call shared utilities on the class
+class ExcelReader:
+    @staticmethod
+    def readExcelFile():
+        print("Reading from Excel")
+
+ExcelReader.readExcelFile()     # Reading from Excel
+```
+
+**Q&A - why use this?**
+- **Q: When do I use `@staticmethod`?** A: For a helper that needs nothing from the object. `ExcelReader.readExcelFile()` and `MYSQLDBConnection.readMySQLFile()` in `158_REAL.py` are called by `TC1` and `TC2` alike, and nobody builds an `ExcelReader`.
+- **Q: What does a class attribute replace?** A: Copying the same value into every object. `AITB.mentor = "New"` changes it for `s1` and `s2` at once, because both read the one copy on the class.
+- **Q: What's the gotcha?** A: Assigning through an object doesn't change the shared value: `s1.mentor = "Own"` gives `s1` its own attribute, and `s2.mentor` and `AITB.mentor` stay as they were. That's why `display()` reads `AITB.mentor` rather than `self.mentor`. And in `158_REAL.py`, `tc2 = TC1()` builds a second `TC1`, so `TC2` is defined but never runs.
+
+#### Exceptions (ex_18)
+
+![Python Exceptions: try, except, no error, finally always runs, raise your own exception](docs/book/images/lab-15-python-exceptions.webp)
+
+**Concept:** an exception is the error Python raises when a line can't run (`10/0`, `int("a")`,
+`1 + "1"`). `try`/`except` catches it so the program carries on, `finally` runs whether or not
+something failed, and `raise` throws an error of your own.
+
+**Why:** one bad input, a dead URL or a missing file shouldn't crash the whole test run; you
+catch the failure, report it and clean up.
+
+| Script | Line | Error it shows |
+|---|---|---|
+| `159_Exceptions.py` | `print(a)` | `NameError: name 'a' is not defined` |
+| `160_E1.py` | `print(10/0)` | `ZeroDivisionError` |
+| `161_Ex.py` | `print(1 + "1")` | `TypeError: unsupported operand type(s) for +: 'int' and 'str'` |
+| `162.py` | `print(int("a"))` | `ValueError: invalid literal for int() with base 10: 'a'` |
+| `163.py` | `my_list[4]` | `IndexError: list index out of range` |
+| `164.py` | `while True print(...)` | `SyntaxError: invalid syntax` |
+
+```mermaid
+flowchart LR
+    T["try:<br/>risky lines"] -->|no error| F["finally:<br/>always runs"]
+    T -->|error raised| M{"matching<br/>except?"}
+    M -->|"except ValueError"| H["handle it,<br/>carry on"]
+    M -->|none matches| C["program crashes<br/>with a traceback"]
+    H --> F
+    R["raise InvalidAgeException"] -.-> M
+
+    classDef src fill:#57606a,stroke:#24292f,color:#fff
+    classDef ai fill:#1f6feb,stroke:#0b3d91,color:#fff
+    classDef gate fill:#bf8700,stroke:#7a5600,color:#fff
+    classDef out fill:#2da44e,stroke:#0f5323,color:#fff
+    class T,R src
+    class M gate
+    class H,F out
+    class C ai
+```
+
+```python
+# 169_Finally.py: one except per error type, finally always runs
+try:
+    a = int(input("Enter num 1"))
+    b = int(input("Enter num 2"))
+    c = a / b
+    print(c)
+except ValueError:
+    print("Value Error")              # typed abc
+except ZeroDivisionError:
+    print("Div Error")                # typed 0 for num 2
+finally:
+    print("I will always execute!")   # printed in every case
+
+# 172_Exceptions.py: your own exception class
+class InvalidAgeException(Exception):
+    pass
+
+def can_you_drink(age):
+    if age < 18:
+        raise InvalidAgeException("You can't drink!")
+    else:
+        print("You can drink!")
+
+can_you_drink(25)      # You can drink!
+# can_you_drink(17)    # InvalidAgeException: You can't drink!
+```
+
+```bash
+cd chapter_15_Python_PyTest/ex_18_OOPs_Python
+printf '10\n0\n' | python3 09_Exceptions/169_Finally.py    # Div Error, then I will always execute!
+python3 09_Exceptions/173_FIO.py                            # prints test.json
+```
+
+**Q&A - why use this?**
+- **Q: When do I reach for `try`/`except`?** A: Around anything you don't control: user input, network calls (`170_REAL.py` catches `requests.exceptions.ConnectionError` and `Timeout`) and files (`173_FIO.py` catches `FileNotFoundError`).
+- **Q: What does it replace?** A: Checking every value with an `if` before using it. One `try` covers all the risky lines, and `except (ZeroDivisionError, ValueError, TypeError, NameError):` in `167_Fix2py` handles several error types with one block.
+- **Q: What's the gotcha?** A: Python uses the first `except` that matches, so the catch-all `except Exception as e` goes last, as in `170_REAL.py`. A `SyntaxError` (`164.py`) can't be caught at all, because the file never starts. And `173_FIO.py` opens `09_Exceptions/test.json` relative to where you run it, so run it from `ex_18_OOPs_Python/` or you get the `FileNotFoundError` it's there to catch.
+
+#### The os module (ex_18)
+
+![Python os Module: folders, files, paths, environment and system around import os](docs/book/images/lab-15-python-os-module.webp)
+
+**Concept:** `os` is Python's built-in bridge to the operating system: the current folder,
+creating and deleting folders and files, building paths, reading environment variables and
+asking about the machine. The full list of common functions, grouped with a table and an
+example per group, is in
+[`learnings/python-os-module-cheatsheet.md`](learnings/python-os-module-cheatsheet.md).
+
+**Why:** test frameworks constantly touch the file system (test data, screenshots, reports)
+and read config like `BASE_URL` or API keys from the environment, and `os` does both in a way
+that works on Windows, macOS and Linux.
+
+| Script | What it does |
+|---|---|
+| `174_OS.py` | `os.name`, `os.getcwd()`, `os.listdir()`, then `os.remove()` and `os.rename()` on a file |
+| `175.py` | makes `demo_output/`, writes `hello.txt`, checks it exists and its size, then removes both |
+| `176_Env.py` | reads `TOKEN` with `os.getenv()` (prints `None` when it isn't set) |
+
+```mermaid
+flowchart LR
+    OS["import os"] --> D["Folders<br/>getcwd, listdir,<br/>makedirs, walk"]
+    OS --> F["Files<br/>remove, rename,<br/>stat"]
+    OS --> P["os.path<br/>join, exists,<br/>abspath, splitext"]
+    OS --> E["Environment<br/>getenv, environ"]
+    OS --> S["System<br/>name, sep,<br/>cpu_count, getpid"]
+    P --> T["testdata/login.json<br/>found from any folder"]
+    E --> C["BASE_URL, API keys<br/>kept out of code"]
+
+    classDef src fill:#57606a,stroke:#24292f,color:#fff
+    classDef ai fill:#1f6feb,stroke:#0b3d91,color:#fff
+    classDef out fill:#2da44e,stroke:#0f5323,color:#fff
+    class OS src
+    class D,F,P,E,S ai
+    class T,C out
+```
+
+```python
+# 175.py: make a folder, write a file, check it, clean up
+import os
+
+print("CWD:", os.getcwd())
+print("OS:", os.name)                          # posix on macOS and Linux, nt on Windows
+
+folder = os.path.join(os.getcwd(), "demo_output")
+os.makedirs(folder, exist_ok=True)             # no error if it already exists
+
+file_path = os.path.join(folder, "hello.txt")
+with open(file_path, "w") as f:
+    f.write("Hello from the os module")
+
+print("Exists?", os.path.exists(file_path))    # Exists? True
+print("Size:", os.path.getsize(file_path), "bytes")
+print("Files:", os.listdir(folder))            # Files: ['hello.txt']
+
+os.remove(file_path)
+os.rmdir(folder)                               # only works on an empty folder
+print("Cleaned up:", not os.path.exists(folder))
+```
+
+```bash
+TOKEN=abc123 python3 10_OS_Module/176_Env.py    # abc123
+```
+
+**Q&A - why use this?**
+- **Q: When do I reach for `os`?** A: Any time a test reads a data file, saves a screenshot or report, or needs config like `BASE_URL` or a `TOKEN` from the environment instead of hard-coding it.
+- **Q: What does `os.path.join()` replace?** A: Gluing paths with `"folder" + "/" + "file"`, which breaks on Windows. `join` picks the right separator for the OS.
+- **Q: What's the gotcha?** A: `os.getcwd()` is where you *ran* Python from, not where the script lives, so `open("testdata/x.json")` fails when you run from another folder. Use `os.path.dirname(os.path.abspath(__file__))`. And `os.remove()` or `os.rename()` on a file that isn't there raises `FileNotFoundError`, so check with `os.path.exists()` first.
+
+#### Modules and packages (ex_18)
+
+![Modules and Packages: a package folder with __init__.py and two modules, imported by 177_Util.py](docs/book/images/lab-15-python-packages.webp)
+
+**Concept:** a module is one `.py` file of functions; a package is a folder of modules with an
+`__init__.py`, so you can import from it by folder name: `from package import util_module`.
+
+**Why:** shared helpers (file readers, API clients, waits) live in one place and every test
+imports them, instead of the same function being copied into ten scripts.
+
+```mermaid
+flowchart LR
+    subgraph PKG["package/"]
+        I["__init__.py"]
+        M1["util_module.py<br/>def blah()"]
+        M2["util_module2.py<br/>def blahblah()"]
+    end
+    U["177_Util.py"] -->|"from package import<br/>util_module, util_module2"| PKG
+    U --> O["das<br/>das"]
+
+    classDef src fill:#57606a,stroke:#24292f,color:#fff
+    classDef ai fill:#1f6feb,stroke:#0b3d91,color:#fff
+    classDef out fill:#2da44e,stroke:#0f5323,color:#fff
+    class I,M1,M2 ai
+    class U src
+    class O out
+```
+
+```python
+# package/util_module.py
+def blah(name):
+    print(name)
+
+# package/util_module2.py
+def blahblah(name):
+    print(name)
+
+# 177_Util.py: import two modules from the package and call them
+from package import util_module, util_module2
+
+util_module2.blahblah("das")   # das
+util_module.blah("das")        # das
+```
+
+```bash
+cd chapter_15_Python_PyTest/ex_18_OOPs_Python/11_Package
+python3 177_Util.py
+```
+
+| | `package/` | `normal_dir/` |
+|---|---|---|
+| Has `__init__.py` | yes | no |
+| What it is | a regular package | a plain folder (Python 3 can still import it as a "namespace package") |
+| Use it for | shared helpers your tests import | anything you don't import |
+
+**Q&A - why use this?**
+- **Q: When do I make a package?** A: The moment two test files need the same helper. Move it into a module inside a package and import it from both.
+- **Q: What does it replace?** A: Copy-pasting the same function into every script, where fixing a bug means fixing it everywhere.
+- **Q: What's the gotcha?** A: Python looks for `package/` in the folder of the script you run (plus `sys.path`), not in your current folder. `177_Util.py` works from anywhere because `package/` sits next to it, but the same import in a script under `12_PyTest/` fails with `ModuleNotFoundError: No module named 'package'`.
+
+#### PyTest basics (ex_18)
+
+![PyTest Basics: test_*.py files are collected, asserts run, the report shows PASSED and FAILED, run with pytest -v](docs/book/images/lab-15-python-pytest.webp)
+
+**Concept:** PyTest finds files named `test_*.py`, runs every `test_` function in them, and
+reports each one as PASSED or FAILED based on its `assert`. The longer reference is in
+[`12_PyTest/PyTest.cheatSheet.md`](chapter_15_Python_PyTest/ex_18_OOPs_Python/12_PyTest/PyTest.cheatSheet.md).
+
+**Why:** it replaces print-and-eyeball scripts with one command that runs every check and
+tells you exactly which one failed and what the values were.
+
+```mermaid
+flowchart LR
+    F["test_178.py<br/>test_179.py"] --> C["collect<br/>every test_ function"]
+    C --> R["run each assert"]
+    R -->|true| P["PASSED"]
+    R -->|false| X["FAILED<br/>shows both sides"]
+    P --> S["2 failed, 2 passed"]
+    X --> S
+
+    classDef src fill:#57606a,stroke:#24292f,color:#fff
+    classDef ai fill:#1f6feb,stroke:#0b3d91,color:#fff
+    classDef gate fill:#bf8700,stroke:#7a5600,color:#fff
+    classDef out fill:#2da44e,stroke:#0f5323,color:#fff
+    class F src
+    class C,R ai
+    class P,S out
+    class X gate
+```
+
+```python
+# test_179.py: two tests pass, one fails on purpose
+def test_positive():
+    assert 4 != 5
+
+def test_positive2():
+    assert 4 != 5
+
+def test_negative():
+    assert 4 == 5
+
+# test_178.py: a marked test you can select with -m reg
+import pytest
+
+@pytest.mark.reg
+def test_check():
+    assert 3 == 4
+```
+
+```bash
+cd chapter_15_Python_PyTest/ex_18_OOPs_Python/12_PyTest
+uv run pytest -v
+# FAILED test_178.py::test_check - assert 3 == 4
+# FAILED test_179.py::test_negative - assert 4 == 5
+# 2 failed, 2 passed, 1 warning
+```
+
+| Command | What it does |
+|---|---|
+| `pytest -v` | one line per test with its name and result |
+| `pytest test_179.py` | run one file |
+| `pytest -k negative` | run tests whose name contains `negative` |
+| `pytest -m reg` | run only tests marked `@pytest.mark.reg` |
+| `pytest -x` | stop at the first failure |
+
+**Q&A - why use this?**
+- **Q: When do I reach for PyTest?** A: From now on, every check you'd have written as a `print` becomes a `test_` function with an `assert`, and `pytest` runs them all.
+- **Q: What does it replace?** A: `if result != expected: print("fail")`. A plain `assert` is enough: PyTest rewrites it to show both sides when it fails (`assert 4 == 5`).
+- **Q: What's the gotcha?** A: Names matter: a file not called `test_*.py` (or `*_test.py`), or a function without the `test_` prefix, is skipped silently. And `@pytest.mark.reg` prints `PytestUnknownMarkWarning` until you register the marker, for example in `pyproject.toml` under `[tool.pytest.ini_options]` with `markers = ["reg: regression tests"]`.
+
+#### pip vs uv (ex_18)
+
+![pip vs uv in Python: package installation, virtual environments and workflow differences](docs/book/images/lab-15-pip-vs-uv.webp)
+
+**Concept:** pip installs packages from PyPI. uv (written in Rust) installs packages too, and also
+creates the virtual environment, pins the Python version and writes a lock file, all from one
+tool.
+
+**Why:** everyone in the batch gets the same Python and the same package versions from one
+command, instead of "works on my machine".
+
+This repo is now a uv project: [`.python-version`](.python-version) pins Python 3.13,
+[`pyproject.toml`](pyproject.toml) lists `openai`, `playwright`, `pytest` and `selenium`, and
+[`uv.lock`](uv.lock) records the exact versions. `src/aitesterblueprin4x/` is the stub package
+`uv init` creates.
+
+```mermaid
+flowchart LR
+    subgraph PIP["pip style"]
+        P1["python3 -m venv .venv"] --> P2["source .venv/bin/activate"]
+        P2 --> P3["pip install -r requirements.txt"]
+    end
+    subgraph UV["uv style"]
+        U1["uv sync<br/>reads pyproject.toml + uv.lock"] --> U2["uv run pytest"]
+    end
+
+    classDef src fill:#57606a,stroke:#24292f,color:#fff
+    classDef out fill:#2da44e,stroke:#0f5323,color:#fff
+    class P1,P2,P3 src
+    class U1,U2 out
+```
+
+```bash
+# pip style: three separate steps
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install pytest
+
+# uv style, in this repo
+uv sync                 # creates .venv with Python 3.13 and every locked package
+uv add requests         # adds a dependency to pyproject.toml and uv.lock
+uv run pytest -v        # runs inside .venv, no activate needed
+```
+
+| | pip | uv |
+|---|---|---|
+| Installs packages | yes | yes, much faster |
+| Creates the venv | no, `python -m venv` does | yes, `uv venv` or `uv sync` |
+| Dependency file | `requirements.txt` | `pyproject.toml` + `uv.lock` |
+| Pins the Python version | no | yes, `.python-version` |
+
+**Q&A - why use this?**
+- **Q: When do I use uv instead of pip?** A: For new projects and shared repos like this one. Use pip when a project only ships a `requirements.txt`, or when you're on a machine without uv.
+- **Q: What does uv replace?** A: The `venv` + `pip install` + `requirements.txt` + `pip freeze` routine, and a separate tool for switching Python versions.
+- **Q: What's the gotcha?** A: Commit `pyproject.toml`, `uv.lock` and `.python-version`, never `.venv/`. And the `python3` on your PATH isn't the project's Python: on a machine where `python3 -m pytest` says `No module named pytest`, `uv run pytest` still works, because it uses `.venv`.
+
+</details>
+
+### Chapter 16: AI Agents with CrewAI
+
+![Three agents handle triage, root cause and test strategy.](docs/book/images/chapter-16.webp)
+
+A crew separates responsibilities by giving each agent a role and each task a deliverable. Start with the login test analyst. Its pytest wrapper calls the crew and prints the answer. A green run shows the call completed. To establish that the test cases are good, you still need assertions or an evaluation rubric. [Analyst test](chapter_16_AI_Agent_Crew_AI/test_02_analyst_Agent_pytest.py) · [CrewAI task concepts](https://docs.crewai.com/en/concepts/tasks)
+
+**Read a handoff.** In the research-and-write example, the research task produces material for the writer. In bug triage, the downstream reader needs evidence for severity, a suspected cause and a test strategy. Open the saved demo to see the outputs without calling live Jira or a model. Then compare a root-cause hypothesis with what the ticket actually establishes. [Research and writer crew](chapter_16_AI_Agent_Crew_AI/test_03_Research_Write_AIAgent.py) · [Saved triage demo](chapter_16_AI_Agent_Crew_AI/crewai-bug-triage-demo/index.html)
+
+<details>
+<summary>Agent roles, crew handoffs and the Jira triage UI</summary>
+
+![CrewAI Architecture in Python: a crew runs tasks in order, agents use an LLM and optional tools](docs/book/images/lab-16-crew-arch.webp)
+
+**Concept:** CrewAI is a Python framework where you describe an AI agent like a team member
+(role, goal, backstory, an LLM as its brain), hand it a `Task` (description + expected output),
+and let a `Crew` run the tasks and return a `CrewOutput`.
+
+**Why:** a plain LLM call is one prompt, one answer. CrewAI gives the prompt structure (who the
+agent is, what done looks like) and lets several agents pass work along: draft, then review.
+
+#### Agent, Task, Crew
+
+| Building block | What you set | In this chapter |
+|---|---|---|
+| `LLM` | model, api_key, base_url | Groq, through its OpenAI-compatible URL |
+| `Agent` | role, goal, backstory, llm, tools | a senior QA engineer with 15 years of experience |
+| `Task` | description, expected_output, agent, context | 5-10 P0 test cases for the app.vwo.com login page |
+| `Crew` | agents, tasks, process | one agent, one task, sequential |
+
+```mermaid
+flowchart LR
+    IN["Input<br/>feature text"] --> CREW
+    subgraph CREW["Crew: Process.sequential"]
+        AG["Agent<br/>role, goal, backstory"] --> TK["Task<br/>description, expected_output"]
+        LLM["LLM: Groq<br/>the brain"] -.-> AG
+    end
+    CREW --> OUT["CrewOutput<br/>result.raw"]
+
+    classDef src fill:#57606a,stroke:#24292f,color:#fff
+    classDef ai fill:#1f6feb,stroke:#0b3d91,color:#fff
+    classDef gate fill:#bf8700,stroke:#7a5600,color:#fff
+    classDef out fill:#2da44e,stroke:#0f5323,color:#fff
+    class IN src
+    class AG,LLM ai
+    class TK gate
+    class OUT out
+```
+
+#### The analyst agent, as a script and as a pytest test
+
+![CrewAI Analyst Agent: a login feature goes to a QA Engineer agent with a Groq LLM brain, the Task returns 5-10 test cases, run with python test_01 or pytest test_02, 1 passed](docs/book/images/lab-16-crewai-analyst-agent.webp)
+
+[`test_01_analyst_Agent.py`](chapter_16_AI_Agent_Crew_AI/test_01_analyst_Agent.py) runs the crew
+with `python`. [`test_02_analyst_Agent_pytest.py`](chapter_16_AI_Agent_Crew_AI/test_02_analyst_Agent_pytest.py)
+builds the same crew and runs `kickoff()` inside a `test_` function, so pytest collects it.
+
+```python
+# test_02_analyst_Agent_pytest.py, trimmed
+load_dotenv()  # GROQ_API_KEY, GROQ_MODEL, GROQ_BASE_URL from chapter_16_AI_Agent_Crew_AI/.env
+groq_llm = LLM(
+    model=f"openai/{os.getenv('GROQ_MODEL')}",   # GROQ_MODEL=openai/gpt-oss-120b
+    api_key=os.getenv("GROQ_API_KEY"),
+    base_url=os.getenv("GROQ_BASE_URL"),
+)
+qa_agent = Agent(
+    role="QA Engineer",
+    goal="Analyse the feature or the requirements, and create 5-10 test cases out of it.",
+    backstory="You are a senior QA engineer with 15 years of experience in test planning",
+    llm=groq_llm,
+)
+test_case_create = Task(
+    description="Create 5-10 Testcase",
+    expected_output="A numbered list of 5-10 test cases for a app.vwo.com Login page "
+                    "with username, password, submit button and remember me",
+    agent=qa_agent,
+)
+crew = Crew(agents=[qa_agent], tasks=[test_case_create], verbose=True)
+
+@pytest.mark.agent
+def test_crewrunAgent():
+    print(crew.kickoff())
+```
+
+```bash
+# from the repo root
+uv add crewai                                             # needs openai<3, see the gotcha below
+uv run python chapter_16_AI_Agent_Crew_AI/test_01_analyst_Agent.py
+uv run pytest chapter_16_AI_Agent_Crew_AI/test_02_analyst_Agent_pytest.py -s
+# 1 passed
+```
+
+**Q&A - why use this?**
+- **Q: When do I reach for CrewAI?** A: When the job has roles and hand-offs (analyst drafts test cases, reviewer checks coverage) and you want each step's prompt and expected output written down, not buried in one long prompt.
+- **Q: What does it replace?** A: The hand-written loop of building a system prompt, calling the LLM, and passing one answer into the next call. `Crew(process=Process.sequential)` with `context=[draft]` does that hand-off for you.
+- **Q: What's the gotcha?** A: Three of them. Keyword names are strict: `description`, `agents=`, `tasks=` (a typo fails pydantic validation at import, before any test runs). crewai strips a leading `openai/` from the model, so Groq's `openai/gpt-oss-120b` needs either `model=f"openai/{GROQ_MODEL}"` or `provider="openai"`, or Groq answers 404 `model_not_found`. And crewai needs `openai<3`, so a project pin of `openai>=3` makes `uv add crewai` fail to resolve.
+
+#### Two agents in sequence: research, then write
+
+![Research, then Write: a QA Research Analyst finds the top 5 bug categories, the output passes as context to a QA Documentation Writer who turns it into a Bug Prevention Checklist, both on a Groq LLM, inside a sequential crew](docs/book/images/lab-16-crewai-research-writer.webp)
+
+**Concept:** [`test_03_Research_Write_AIAgent.py`](chapter_16_AI_Agent_Crew_AI/test_03_Research_Write_AIAgent.py)
+is the first multi-agent crew: a QA Research Analyst lists the 5 most common web bug categories,
+and a QA Documentation Writer turns that research into a pre-PR "Bug Prevention Checklist".
+
+**Why:** one agent asked to "research and then write a checklist" blurs both jobs. Two agents
+with their own role and `expected_output` keep each step focused and easy to check.
+
+```mermaid
+flowchart LR
+    R["Agent 1<br/>QA Research Analyst"] --> T1["Task 1<br/>top 5 bug categories"]
+    T1 -->|"output becomes context"| W["Agent 2<br/>QA Documentation Writer"]
+    W --> T2["Task 2<br/>Bug Prevention Checklist"]
+    LLM["Groq LLM"] -.-> R
+    LLM -.-> W
+
+    classDef ai fill:#1f6feb,stroke:#0b3d91,color:#fff
+    classDef gate fill:#bf8700,stroke:#7a5600,color:#fff
+    classDef out fill:#2da44e,stroke:#0f5323,color:#fff
+    class R,W,LLM ai
+    class T1 gate
+    class T2 out
+```
+
+```python
+# test_03_Research_Write_AIAgent.py, trimmed
+researcher_task = Task(
+    description="""Research and list the top 5 most common bug categories in modern
+    web applications. For each category, provide: name, frequency (percentage),
+    example, and impact level.""",
+    expected_output="A ranked list of 5 bug categories with name, frequency, example, and impact for each.",
+    agent=researcher_agent,
+)
+writing_task = Task(
+    description="""Based on the research provided, create a 'Bug Prevention Checklist'
+    that developers can use before submitting a pull request.""",
+    expected_output="A formatted checklist with 5-10 items that developers can quickly review before code submission.",
+    agent=writer_agent,
+)
+crew = Crew(
+    agents=[researcher_agent, writer_agent],
+    tasks=[researcher_task, writing_task],
+    process=Process.sequential,   # task 2 sees task 1's output
+    verbose=True,
+)
+print(crew.kickoff())             # prints the LAST task's output: the checklist
+```
+
+```bash
+uv run python chapter_16_AI_Agent_Crew_AI/test_03_Research_Write_AIAgent.py
+```
+
+**Q&A - why use this?**
+- **Q: How does the writer get the research?** A: In `Process.sequential`, each task's output is passed to the next task as context automatically. Add `context=[researcher_task]` when you want to make the hand-off explicit, or when a task needs outputs from more than the one before it.
+- **Q: What does `print(result)` show?** A: Only the last task's output. Every agent's output is in `result.tasks_output`, in order (the bug triage crew below prints all three).
+- **Q: What's the gotcha?** A: The research is LLM recall, not a real dataset. The "frequency (percentage)" numbers are plausible, not measured. Treat the output as a draft to review, not as data.
+
+#### Bug Triage Crew: three agents on real Jira tickets
+
+![Bug Triage Crew: a JQL search pulls Jira tickets into a crew of Triage Analyst (S1 / P1), Root Cause and Test Strategy agents, which produce a copyable triage report served at 127.0.0.1:8001](docs/book/images/lab-16-crewai-bug-triage-crew.webp)
+
+**Concept:** a crew of three specialists triages a bug the way a QA lead would: a **Senior Bug
+Triage Analyst** sets severity (S0-S4), priority (P0-P4) and category, a **Root Cause
+Investigator** works out why it broke and where, and a **Test Strategy Advisor** writes the tests
+(including one Playwright spec) that prove the fix.
+
+**Why:** daily bug triage takes 30 people about 30 minutes for 10-20 bugs. The crew does a
+first pass in 1-3 minutes per ticket, so the meeting reviews verdicts instead of writing them.
+
+The chapter builds it in four steps, each its own file:
+
+| File | What it adds | Run it |
+|---|---|---|
+| [`test_04_BugTraigeCrew.py`](chapter_16_AI_Agent_Crew_AI/test_04_BugTraigeCrew.py) | The skeleton: 3 empty `Agent()`s, 3 empty `Task()`s, the `Crew`. Fill it in during class (it fails pydantic validation until you do). | exercise |
+| [`test_05_BugTraigeCrew.PROD.py`](chapter_16_AI_Agent_Crew_AI/test_05_BugTraigeCrew.PROD.py) | Full prompts, word budgets per agent, `context=` hand-offs, and `fetch_jira_ticket()` reading the bug from the Jira REST API | `--bug-id VWO-48` |
+| [`test_05_BugTraigeCrew.PROD_UI.py`](chapter_16_AI_Agent_Crew_AI/test_05_BugTraigeCrew.PROD_UI.py) | A one-file web UI (stdlib `http.server`, no Flask): type a Jira ID, get the report | `http://127.0.0.1:8000` |
+| [`test_07_BugTraigeCrew.PROD_UI_JQL.py`](chapter_16_AI_Agent_Crew_AI/test_07_BugTraigeCrew.PROD_UI_JQL.py) | A Jira-style list: search with JQL or IDs, the first `TRIAGE_LIMIT` (2) results are queued for the crew, click a row for its report | `http://127.0.0.1:8001` |
+| [`crewai-bug-triage-demo/index.html`](chapter_16_AI_Agent_Crew_AI/crewai-bug-triage-demo/index.html) | A static snapshot of a real `test_07` run (2 VWO tickets, Nov 22, 2026). Open it in a browser, no keys needed | open the file |
+
+```mermaid
+sequenceDiagram
+    participant U as Browser
+    participant S as http.server (127.0.0.1:8001)
+    participant J as Jira REST API
+    participant C as Crew (3 agents)
+    U->>S: POST /api/search {query: JQL or IDs}
+    S->>J: GET /rest/api/3/search/jql
+    J-->>S: rows (key, summary, priority, status)
+    S->>S: queue first TRIAGE_LIMIT keys
+    S-->>U: rows, shown as a table
+    loop one worker, one ticket at a time
+        S->>J: GET /rest/api/2/issue/{key}
+        S->>C: crew.kickoff(inputs={"bug_report": text})
+        C-->>S: tasks_output[0..2]
+    end
+    U->>S: GET /api/triage?keys=... (polls)
+    S-->>U: queued / running / done + report
+```
+
+```python
+# test_07_BugTraigeCrew.PROD_UI_JQL.py, trimmed
+triage_task = Task(
+    description="""Triage this bug report from Jira:
+
+{bug_report}
+
+Work through your triage checklist and deliver: ...""",   # no f-string: {bug_report} stays a placeholder
+    expected_output="... HARD LIMIT: 400 words ...",
+    agent=bug_analyst,
+)
+# root_cause_task: context=[triage_task]; test_task: context=[triage_task, root_cause_task]
+
+def run_triage(bug_id):
+    """Fetch the Jira ticket, run the crew, and return one copy-ready report."""
+    bug_report = fetch_jira_ticket(bug_id)
+    result = crew.kickoff(inputs={"bug_report": bug_report})
+    parts = [f"FINAL TRIAGE REPORT - {bug_id}", "=" * 70]
+    for label, task_output in zip(LABELS, result.tasks_output):
+        parts += ["", "#" * 70, f"# {label}", "#" * 70, "", task_output.raw]
+    return "\n".join(parts)
+```
+
+```bash
+# chapter_16_AI_Agent_Crew_AI/.env needs GROQ_* and JIRA_BASE_URL, JIRA_EMAIL, JIRA_API_TOKEN
+cp chapter_16_AI_Agent_Crew_AI/.env.example chapter_16_AI_Agent_Crew_AI/.env   # then fill it in
+cd chapter_16_AI_Agent_Crew_AI
+uv run python test_05_BugTraigeCrew.PROD.py --bug-id VWO-48      # CLI, prints all 3 agents
+uv run python test_05_BugTraigeCrew.PROD_UI.py                   # http://127.0.0.1:8000
+uv run python test_07_BugTraigeCrew.PROD_UI_JQL.py               # http://127.0.0.1:8001
+# try the JQL: project = VWO AND status = "To Do"
+```
+
+[`.env.example`](chapter_16_AI_Agent_Crew_AI/.env.example) lists every key the chapter reads
+(Groq, Jira, plus optional DeepSeek, OpenAI, Anthropic and OpenRouter). The real `.env` is
+gitignored.
+
+**Q&A - why use this?**
+- **Q: Why Jira REST v2 for one ticket but v3 for search?** A: v2 returns the description as plain text the agents can read. v3 returns Atlassian Document Format JSON that needs parsing. Search uses the newer `/rest/api/3/search/jql`, which only needs the summary fields.
+- **Q: Why does the UI not run the crew inside the HTTP request?** A: Three agents take 1-3 minutes. The request returns at once, a background worker drains a queue one ticket at a time (the `Crew` object is shared), and the page polls for status.
+- **Q: What's the gotcha?** A: Two. CrewAI fills `{name}` in every task and agent string from `kickoff(inputs=...)`, so a stray literal `{` in a prompt (a JSON example, a code snippet) breaks the run: grep for braces first. And the last agent gets cut off if earlier ones ramble, which is why each task has a hard word limit and the test agent is told to write ONE complete spec.
+
+</details>
+
+### Chapter 17: AI Agents with LangChain
+
+![A Jira story drives a browser run that produces evidence.](docs/book/images/chapter-17.webp)
+
+A browser agent creates two accounts of a run. Its final message says what it believes happened. The tool results and screenshots show what the browser returned. Start with provider calls, streaming, concurrency and tool selection in examples 01–09. Then follow the second half of the chapter from a typed test case to a reviewed, multi-story execution plan. [LangChain examples](chapter_17_AI_Agent_LangChain/)
+
+| Examples | Follow the data | What to check |
+|---|---|---|
+| [10 · Structured output](chapter_17_AI_Agent_LangChain/10_Structure_Output.py) | A shopping-cart story becomes a Pydantic list of test cases. | The schema constrains fields such as priority. A generated `actual_result` still needs execution evidence. |
+| [11 · Browser tools](chapter_17_AI_Agent_LangChain/11_Playwright_AIAgent_Orch_Lvl_1.py) and [12 · Checkout](chapter_17_AI_Agent_LangChain/12_Full_E2E_Playwright_LangChainAIAGENT.py) | The model calls Playwright to log in, then the larger example drives a purchase. | Compare the claimed pass with the observed inventory, cart and order state. |
+| [13 · One Jira task](chapter_17_AI_Agent_LangChain/13_FullE2E_FETCH_JIRA_TASK_MD_File_QA_LangChain.py) and [14 · Multiple tickets](chapter_17_AI_Agent_LangChain/14_MULTIPLE_TC_ExecutorFrom_JIRA_PW_LC.py) | A Jira description supplies browser steps. The UI accepts keys, URLs or JQL and collects results. | Trace each verdict back to the ticket and screenshot for that case. |
+| [15 · End-to-end CLI](chapter_17_AI_Agent_LangChain/15_E2E_QA_pipeline.py) and [16 · Multi-story UI](chapter_17_AI_Agent_LangChain/16_Multi_Story_QA_Pipeline_UI.py) | Fetch stories, retrieve cases with BM25, draft plans, review selected tests, run Chromium, then report to a dummy Slack tool. | Plans can be drafted concurrently. The UI runs selected browser cases sequentially and reports per story. |
+
+**Inspect the capstone without credentials.** Read the VWO-49 fixture. Choose a visible acceptance criterion, such as the presence of the SSO option, and describe the browser observation needed to support a pass. Find its corresponding screenshot and decide how much of the criterion the image proves. [Story fixture](chapter_17_AI_Agent_LangChain/fixtures/VWO-49.json) · [Recorded screenshots](chapter_17_AI_Agent_LangChain/screenshots/)
+
+<details>
+<summary>Provider scripts, tool calls, streaming and concurrency</summary>
+
+**Concept:** LangChain wraps every LLM provider behind one chat-model interface (`.invoke()`,
+`.stream()`), and LangChain 1.x adds `create_agent`, which turns a model string like
+`google_genai:gemini-2.5-flash` into an agent you call with a list of messages.
+
+**Why:** in Chapter 16 the provider was wired into CrewAI's `LLM`. Here the point is that swapping
+Groq for DeepSeek, a local Ollama model or Gemini is a one-line change, so tests and agents are
+not locked to one vendor.
+
+#### One interface, four providers
+
+| File | Provider | Class / entry point | Key needed |
+|---|---|---|---|
+| [`01_Hello_LC.py`](chapter_17_AI_Agent_LangChain/01_Hello_LC.py) | Groq | `ChatGroq` | `GROQ_API_KEY`, `LLM_MODEL` |
+| [`02_DeepSeek_LC.py`](chapter_17_AI_Agent_LangChain/02_DeepSeek_LC.py) | DeepSeek | `ChatDeepSeek` | `DEEPSEEK_API_KEY` |
+| [`03_Ollama_LC.py`](chapter_17_AI_Agent_LangChain/03_Ollama_LC.py) | Ollama (local) | `ChatOllama` | none, `ollama pull gemma3:270m` |
+| [`04_Geminy_LC.py`](chapter_17_AI_Agent_LangChain/04_Geminy_LC.py) | Gemini | `create_agent` | `GOOGLE_API_KEY`, `GEMINI_LLM_MODEL` |
+| [`05_Gemini_Steam_LC.py`](chapter_17_AI_Agent_LangChain/05_Gemini_Steam_LC.py) | Gemini | `create_agent` + `agent.stream` | same as 04 |
+
+```mermaid
+flowchart LR
+    MSG["messages<br/>(system, human)"] --> IF
+    subgraph IF["LangChain chat model: .invoke() / .stream()"]
+        G["ChatGroq"]
+        D["ChatDeepSeek"]
+        O["ChatOllama<br/>local"]
+        GE["google_genai:<br/>gemini-2.5-flash"]
+    end
+    IF --> AI["AIMessage<br/>.content / .text"]
+
+    classDef src fill:#57606a,stroke:#24292f,color:#fff
+    classDef ai fill:#1f6feb,stroke:#0b3d91,color:#fff
+    classDef out fill:#2da44e,stroke:#0f5323,color:#fff
+    class MSG src
+    class G,D,O,GE ai
+    class AI out
+```
+
+```python
+# 02_DeepSeek_LC.py and 03_Ollama_LC.py: same messages, different class
+from langchain_ollama import ChatOllama
+
+llm = ChatOllama(model="gemma3:270m", temperature=0)
+messages = [
+    ("system", "You are a helpful assistant "),
+    ("human", "program to reverse string in python"),
+]
+ai_msg = llm.invoke(messages)
+print(ai_msg.content_blocks)
+```
+
+#### create_agent: from a chat model to an agent
+
+`create_agent` takes a `provider:model` string (or a chat-model object), and optionally tools and a
+system prompt. It returns a graph you `invoke` with `{"messages": [...]}`; the reply is the last
+message in the returned state.
+
+```python
+# 04_Geminy_LC.py
+import os
+from dotenv import load_dotenv
+from langchain.agents import create_agent
+
+load_dotenv()  # GOOGLE_API_KEY, GEMINI_LLM_MODEL=google_genai:gemini-2.5-flash
+
+def main():
+    agent = create_agent(model=os.environ["GEMINI_LLM_MODEL"])
+    query = input("Ask your question: ")
+    result = agent.invoke({"messages": [("user", query)]})
+    print(result["messages"][-1].text)
+```
+
+#### Streaming tokens as they arrive
+
+```mermaid
+sequenceDiagram
+    participant S as Script
+    participant A as Agent (create_agent)
+    participant G as Gemini
+    S->>A: agent.stream(messages, stream_mode="messages")
+    A->>G: generate
+    loop every chunk
+        G-->>A: token
+        A-->>S: (token, metadata)
+        S->>S: print(token.text, end="", flush=True)
+    end
+```
+
+```python
+# 05_Gemini_Steam_LC.py, trimmed
+for token, metadata in agent.stream(
+    {
+        "messages": [
+            {"role": "system", "content": "You are a software testing instructor."},
+            {"role": "user", "content": "Explain LLM Eval in 1000 words blog"},
+        ]
+    },
+    stream_mode="messages",
+):
+    print(token.text, end="", flush=True)
+```
+
+#### Parallel calls with asyncio.gather
+
+**Concept:** [`06_Agent_Parallel_Vs_Sequential.py`](chapter_17_AI_Agent_LangChain/06_Agent_Parallel_Vs_Sequential.py)
+sends four testing questions (LLM Eval, smoke, sanity, regression) to one agent at the same time
+with `agent.ainvoke()` inside `asyncio.gather`, then prints the total wall-clock time.
+
+**Why:** LLM calls spend almost all their time waiting on the network. Four sequential calls cost
+the sum of four latencies. Four concurrent calls can finish close to the duration of the slowest call when provider limits permit.
+
+```mermaid
+flowchart LR
+    subgraph SEQ["Sequential: invoke() in a loop"]
+        direction LR
+        S1["Q0"] --> S2["Q1"] --> S3["Q2"] --> S4["Q3"]
+    end
+    subgraph PAR["Parallel: asyncio.gather(ainvoke...)"]
+        direction TB
+        P1["Q0"]
+        P2["Q1"]
+        P3["Q2"]
+        P4["Q3"]
+    end
+    SEQ --> T1["time = t0 + t1 + t2 + t3"]
+    PAR --> T2["time = max of t0..t3"]
+
+    classDef ai fill:#1f6feb,stroke:#0b3d91,color:#fff
+    classDef gate fill:#bf8700,stroke:#7a5600,color:#fff
+    classDef out fill:#2da44e,stroke:#0f5323,color:#fff
+    class S1,S2,S3,S4 gate
+    class P1,P2,P3,P4 ai
+    class T1,T2 out
+```
+
+```python
+# 06_Agent_Parallel_Vs_Sequential.py, trimmed
+agent = create_agent(
+    model="google_genai:gemini-flash-lite-latest",
+    system_prompt="You are an experienced software testing instructor. "
+                  "Explain each concept in 10 bullet points",
+)
+
+async def main():
+    start = time.perf_counter()
+    results = await asyncio.gather(*[          # all four run concurrently
+        agent.ainvoke({"messages": [{"role": "user", "content": q["prompt"]}]})
+        for q in questions
+    ])
+    for q, result in zip(questions, results):  # same order as questions
+        print(f"{q['id']}. {q['topic']}")
+        print(result["messages"][-1].content)
+    print(f"Finished {len(questions)} calls in {time.perf_counter() - start:.1f}s")
+
+asyncio.run(main())
+```
+
+#### Tools and memory: @tool plus a checkpointer
+
+**Concept:** [`07_LLM_LC_Tool.py`](chapter_17_AI_Agent_LangChain/07_LLM_LC_Tool.py) turns plain
+Python functions into tools with `@tool` (the type hints become the schema, the docstring becomes
+the description the model reads). [`08_LLM_LC_Tool_Multiple.py`](chapter_17_AI_Agent_LangChain/08_LLM_LC_Tool_Multiple.py)
+adds a third tool. An `InMemorySaver` checkpointer plus a `thread_id` lets the second question
+remember the first.
+
+**Why:** LLMs are bad at arithmetic and have no memory between calls. Tools give them exact
+answers, the checkpointer gives them the conversation.
+
+```mermaid
+sequenceDiagram
+    participant U as Script
+    participant A as Agent (Groq gpt-oss-120b)
+    participant T as Tools: add / sub / mul
+    participant M as InMemorySaver (thread_id=demo)
+    U->>A: "My name is Pramod. Use the add tool for 5 - 3."
+    A->>T: tool call, e.g. sub(a=5, b=3)
+    T-->>A: 2
+    A->>M: save messages
+    U->>A: "What is my name and what was the result?"
+    M-->>A: load thread "demo"
+    A-->>U: "Pramod, the result was 2"
+```
+
+```python
+# 08_LLM_LC_Tool_Multiple.py, trimmed
+@tool
+def add(a: int, b: int) -> int:
+    """Add two numbers."""
+    return a + b
+
+@tool
+def mul(a: int, b: int) -> int:
+    """Multiply two numbers."""
+    return a * b
+
+agent = create_agent(
+    model=ChatGroq(model="openai/gpt-oss-120b", temperature=0),
+    checkpointer=InMemorySaver(),
+    tools=[add, sub, mul],
+)
+config = {"configurable": {"thread_id": "demo"}}   # same id = same memory
+
+for question in ["My name is Pramod. Use the add tool for 5 - 3.",
+                 "What is my name and what was the result?"]:
+    result = agent.invoke({"messages": [{"role": "user", "content": question}]}, config)
+    print(result["messages"][-1].content)
+```
+
+The first prompt says "add tool" but asks for `5 - 3` on purpose: watch which tool the model
+picks. That is a free lesson in testing tool selection.
+
+#### Web tools: search and fetch
+
+**Concept:** [`09_Multiple_Tool.py`](chapter_17_AI_Agent_LangChain/09_Multiple_Tool.py) gives a
+Gemini agent two `requests`-based tools: `search_tool` (DuckDuckGo HTML results page title) and
+`web_content_tool` (a URL's text, tags stripped, first 1000 characters). The agent decides per
+query which tool to call, or none.
+
+**Why:** the model's knowledge stops at its training cutoff. Tools that reach the live web let it
+answer about today's Playwright docs instead of guessing.
+
+```mermaid
+flowchart TD
+    Q["User query"] --> A{"Agent<br/>gemini-flash-lite"}
+    A -->|"general knowledge"| R["Answer directly"]
+    A -->|"find something"| S["search_tool(query)<br/>DuckDuckGo HTML"]
+    A -->|"has a URL"| W["web_content_tool(url)<br/>strip tags, 1000 chars"]
+    S --> A
+    W --> A
+    A --> R
+
+    classDef src fill:#57606a,stroke:#24292f,color:#fff
+    classDef ai fill:#1f6feb,stroke:#0b3d91,color:#fff
+    classDef gate fill:#bf8700,stroke:#7a5600,color:#fff
+    classDef out fill:#2da44e,stroke:#0f5323,color:#fff
+    class Q src
+    class A ai
+    class S,W gate
+    class R out
+```
+
+```python
+# 09_Multiple_Tool.py, trimmed
+@tool
+def web_content_tool(url: str) -> str:
+    """Fetch the content of a web page from a URL and return its plain text."""
+    try:
+        res = requests.get(url, headers=HEADERS, timeout=10)
+        text = re.sub(r"<[^>]*>", "", res.text)   # strip HTML tags
+        return text[:1000]
+    except Exception:
+        return "Error fetching web content"
+
+agent = create_agent(
+    model="google_genai:gemini-flash-lite-latest",
+    tools=[search_tool, web_content_tool],
+    system_prompt="You are a helpful automation testing assistant. "
+                  "Use the available tools to search the web and fetch content when needed.",
+)
+result = agent.invoke({"messages": [{"role": "user",
+          "content": "Get content from https://playwright.dev/docs/intro"}]})
+print(result["messages"][-1].content)
+```
+
+| Script | Model | Tools | Memory | Pattern |
+|---|---|---|---|---|
+| 06 | Gemini flash-lite | none | no | concurrent `ainvoke` |
+| 07 | Groq gpt-oss-120b | add, sub | `InMemorySaver` | tool calling + memory |
+| 08 | Groq gpt-oss-120b | add, sub, mul | `InMemorySaver` | picking between tools |
+| 09 | Gemini flash-lite | search, fetch | no | live web access |
+
+**Q&A - tools, memory, concurrency**
+- **Q: How does the model know when to call a tool?** A: Only from the tool's name, type hints and docstring. A copy-pasted docstring (`sub` and `mul` both say "Add two numbers.") misleads the model, so write each one for the model, not for yourself.
+- **Q: Does `InMemorySaver` survive a restart?** A: No. It lives in process memory, keyed by `thread_id`. A new `thread_id` or a new run starts with a blank history. Use a database-backed checkpointer when memory must persist.
+- **Q: What's the gotcha with `asyncio.gather`?** A: Concurrency hits rate limits fast. Four calls are fine on a free Gemini key, forty may return 429s, so cap it with an `asyncio.Semaphore` when the list grows.
+
+```bash
+cp chapter_17_AI_Agent_LangChain/.env.example chapter_17_AI_Agent_LangChain/.env   # then fill it in
+uv sync   # langchain, langchain-google-genai, langchain-groq, langchain-deepseek, langchain-ollama
+cd chapter_17_AI_Agent_LangChain
+uv run python 01_Hello_LC.py
+uv run python 04_Geminy_LC.py
+uv run python 05_Gemini_Steam_LC.py
+uv run python 06_Agent_Parallel_Vs_Sequential.py   # GOOGLE_API_KEY
+uv run python 08_LLM_LC_Tool_Multiple.py           # GROQ_API_KEY
+uv run python 09_Multiple_Tool.py                  # GOOGLE_API_KEY, needs internet
+```
+
+[`.env.example`](chapter_17_AI_Agent_LangChain/.env.example) lists every key the chapter reads.
+The real `.env` is gitignored.
+
+**Q&A - why use this?**
+- **Q: When do I reach for `create_agent` instead of `ChatGroq(...).invoke()`?** A: When you want tools, a system prompt and a message history handled for you. A bare chat model is fine for one prompt, one answer.
+- **Q: What does it replace?** A: Hand-written provider SDK calls (`openai`, `groq`, `google-genai`), each with its own request and response shape. LangChain gives one `messages` in, `AIMessage` out contract.
+- **Q: What's the gotcha?** A: Three. `ModuleNotFoundError: No module named 'langchain'` means the package isn't installed, `uv add langchain` fixes it. Each provider is its own package (`langchain-google-genai`, `langchain-groq`, ...), so `create_agent` fails at runtime if the model's package is missing. And the model string needs the provider prefix: `google_genai:gemini-2.5-flash`, not `gemini-2.5-flash`.
+
+</details>
+
+[Back to contents](#contents)
+
+## Part V · Evaluation and next steps
+
+Choose the quality you want to measure, run a deterministic check, then evaluate text and spoken answers. The final two chapters are design exercises for the reserved course folders.
+
+### Chapter 18: Why Evaluate LLMs?
+
+![Candidate answers are scored against a reference.](docs/book/images/chapter-18.webp)
+
+“Summarize the login incident” admits several correct phrasings. A string equality check will reject some good answers. Conversely, a fluent sentence that blames a database outage might pass a superficial style check while inventing the cause. Evaluate relevance and factual support separately. Relevance asks whether the answer addresses the question. Grounding asks whether its claims agree with the evidence. [Why LLM evaluation needs several dimensions](chapter_18_LLM_Eval/Notes.md)
+
+**Score a pair by hand.** Suppose the only evidence says “The help desk opens at 9 AM.” The question is “When does it open?” Compare “Nine in the morning” with “At 8 AM.” Both address the question. Only the first agrees with the source. Write down the question, both outputs and the reference before choosing a pass threshold. Chapter 19 turns those pieces into a runnable test.
+
+For repeated runs, record the model, input, output, metric and threshold together. Track latency and cost alongside quality if the service must also meet a response-time or budget requirement. A single passing example tells you about one observation. A collection of varied examples can reveal a pattern.
+
+### Chapter 19: DeepEval Basics
+
+![A model reply and independent reference go to an evaluation judge.](docs/book/images/chapter-19.webp)
+
+Run the greeting exercise first to see a deterministic check. Then hold the judge fixed and change the system that supplies the answer. It can be a Groq model, a deployed chatbot or a voice agent. The voice example adds one more observable step: the spoken audio is transcribed before its content is scored. Each of the three examples below includes its reference evidence and run command.
+
+Start with a greeting you can check character by character. Then try an evaluation where a model judges whether an answer addresses a question.
+
+| Exact match | Answer relevancy |
+|---|---|
+| ![Two matching Hello, World! greetings](chapter_19_DeepEval_Basics/assets/exact-match.webp) | ![A model judge comparing a math question with its answer](chapter_19_DeepEval_Basics/assets/answer-relevancy.webp) |
+| `greet("World")` must return `Hello, World!`. Changing the punctuation takes the score from 1 to 0. [Hello World test](chapter_19_DeepEval_Basics/test_hello_world.py) | A model judges whether the reply `4` addresses the question about 2 + 2. The test requires a relevancy score of at least 0.9. [Answer relevancy test](chapter_19_DeepEval_Basics/test_001_HW_deepeval.py) |
+
+Run the greeting test from the repository root. It uses Python 3.12 and runs without an API key.
+
+```sh
+cd chapter_19_DeepEval_Basics
+uv sync --locked
+uv run deepeval test run test_hello_world.py
+```
+
+#### Configure the Groq judge
+
+The next examples use DeepEval **4.3.7** and the same judge, `openai/gpt-oss-120b` hosted on Groq. From the chapter folder, run `cp -n .env.example .env` for initial setup. Set `GROQ_API_KEY` in that file and add `LOCAL_MODEL_API_KEY=${GROQ_API_KEY}` below it. The first variable authenticates the Groq clients in the exercises. The second lets DeepEval reuse that key for judging. [Environment sample](chapter_19_DeepEval_Basics/.env.example)
+
+DeepEval calls the adapter for an OpenAI-compatible HTTP endpoint a “local model.” The base URL selects Groq as the host, and the model name selects the judge. Specifying both avoids DeepEval's default OpenAI route.
+
+```sh
+uv run deepeval set-local-model \
+  --model openai/gpt-oss-120b \
+  --base-url https://api.groq.com/openai/v1 \
+  --save=dotenv:.env
+uv run deepeval test run test_001_HW_deepeval.py
+```
+
+#### Evaluate a model, a chatbot and a voice agent
+
+Each test supplies the user's question (`input`), the reply being tested (`actual_output`), and independently chosen facts (`context`). The source of the reply changes with the system under test.
+
+| Exercise | Where the reply comes from | Reference used to check it |
+|---|---|---|
+| [002 · Groq model](chapter_19_DeepEval_Basics/test_002_Groq_Qwen_vs_Groq_openIA.py) | `qwen/qwen3.8-27b` answers “What is 2+2?” through Groq’s chat API. | Basic arithmetic gives `4`. |
+| [003 · BrowserBash chatbot](chapter_19_DeepEval_Basics/test_003_REAL_Example.py) | `curl` opens a fresh visitor session and sends the install question. The HTTP response body is the chatbot's answer. | The global install command is `npm install -g browserbash-cli`. [BrowserBash quick start](https://browserbash.com/) |
+| [004 · Dummy voice agent](chapter_19_DeepEval_Basics/test_004_voice_agent.py) | A scripted help desk speaks using macOS `say`. Groq Whisper transcribes the caller’s question and each sentence of the spoken reply. | The help desk opens at 9 AM and closes at 5 PM. |
+
+| Judging the chatbot reply | Judging the spoken reply |
+|---|---|
+| ![The Groq judge compares the BrowserBash chatbot reply with a reference](chapter_19_DeepEval_Basics/assets/chatbot-judge.webp) | ![Spoken audio passes through Whisper before its transcript reaches the Groq judge](chapter_19_DeepEval_Basics/assets/voice-transcript.webp) |
+
+Run these from the chapter folder. The chatbot example requires `curl` and the live widget endpoint. The voice example runs on macOS and skips when `say` is unavailable.
+
+```sh
+uv run deepeval test run test_002_Groq_Qwen_vs_Groq_openIA.py
+uv run deepeval test run test_003_REAL_Example.py
+uv run deepeval test run test_004_voice_agent.py
+```
+
+In the voice test, watch the agent caption and Whisper transcript appear after each completed sentence. For example, the caption said “We open at nine in the morning” and Whisper heard “We open at 9 in the morning.” The judge scores the joined audio transcript. Open `reply.wav` and `reply.txt` in the temporary directory printed by the test to compare the recording with the text the judge saw.
+
+#### Read the two scores
+
+**Answer Relevancy** asks whether the reply addresses the question. **Hallucination** in DeepEval 4.3.7 measures the fraction of reference passages consistent with the reply. In the BrowserBash run, the chatbot returned the documented install command. One of one reference passages agreed, yielding **1.0**. A reply contradicting that single passage would score **0.0**. [DeepEval’s Hallucination formula](https://deepeval.com/docs/metrics-hallucination#how-is-it-calculated)
+
+Both thresholds are **minimum passing scores**. The three exercises require at least `0.8` for relevancy. Tests 002 and 003 use `0.3` for Hallucination, and the voice test requires `1.0`. All three examples scored **1.0 on both metrics** in the lesson run. Future runs use live services and can produce different answers or scores.
+
+The installation guide shows how to change the greeting and write a second test. [Chapter 19 setup and exercises](chapter_19_DeepEval_Basics/install.md)
+
+### Chapter 20: AI Agents with LangGraph
+
+![A review can send a draft through a revision loop.](docs/book/images/chapter-20.webp)
+
+**Concept preview.** The LangGraph folder currently holds a placeholder. Use the multi-story review flow from Chapter 17 as a paper exercise. A graph gives names to the current state, the work done at each node and the conditions that choose the next node. Sketch three states for a test plan: drafted, awaiting review and approved. A request for changes sends the plan back to drafting. Approval makes it eligible for execution. [Chapter folder](chapter_20_AI_Agent_LangGraph/) · [LangGraph overview](https://docs.langchain.com/oss/python/langgraph/overview)
+
+**Check your sketch.** Trace a reviewer asking for a revision. Where is the updated plan stored, and which transition prevents the old version from running? Compare the sketch with the approval step already implemented in the multi-story UI. [Working review flow](chapter_17_AI_Agent_LangChain/16_Multi_Story_QA_Pipeline_UI.py)
+
+### Chapter 21: DeepEval Framework
+
+![Cases and metrics produce per-case evaluation results.](docs/book/images/chapter-21.webp)
+
+**Concept preview.** This folder reserves space for a DeepEval framework. The working tests live in Chapter 19. To sketch a suite, put one question, one observed reply and its reference in each row of a small table. Give each row a case ID so a failed check can point back to the original model response, chatbot session or voice recording. [Chapter folder](chapter_21_DeepEval_Framework/) · [Working DeepEval exercises](chapter_19_DeepEval_Basics/)
+
+**Design a regression case.** Pair a correct install command with an answer that names the wrong package. Predict the relevancy and hallucination verdicts separately. Then decide which inputs to keep fixed when comparing a future chatbot release. The BrowserBash test provides a concrete case to start from. [BrowserBash evaluation](chapter_19_DeepEval_Basics/test_003_REAL_Example.py)
+
+[Back to contents](#contents)
+
+## Glossary
+
+| Term | Meaning in these examples |
+|---|---|
+| Acceptance criterion | An observable condition a story must satisfy. The Jira-to-browser pipeline uses these conditions to decide what a test should verify. |
+| Fixture | A known input or expected artifact checked into a project. The rich and thin Jira tickets let you exercise both readiness outcomes without a live ticket lookup. |
+| STLC | The software testing life cycle. The Chapter 02 skill catalog groups work from requirement analysis through test closure. |
+| JQL and ADF | Jira Query Language selects issues. Atlassian Document Format represents rich content *inside* an issue, including paragraphs, lists and tables. |
+| Chunk and embedding | A chunk is the unit a retriever can return. An embedding represents its content as numbers for similarity search. A whole CSV row makes a useful chunk when a test's steps and expected result belong together. |
+| BM25, top-k and reranking | BM25 ranks by matching terms. Top-k selects a limited number of candidates. A reranker scores candidates again in light of the question. |
+| Agent, tool and workflow | An agent can choose an action, a tool carries out a specific operation, and a workflow defines how steps and data connect. In the screenshot reporter, the workflow places Jira ticket creation after drafting. |
+| Judge, reference and threshold | A judge scores an observed reply. A reference supplies facts for comparison. A threshold turns a metric score into a pass or fail. Chapter 19 shows why score direction matters. |
+
+## Supporting projects and field notes
+
+| Location | How it fits into the course |
+|---|---|
+| [Screenshot reporter UI](ui_screenshotbugAIAgent/README.md) | The React client and server-side proxy for Chapter 08 workflow 09. It submits a screenshot and displays the resulting Jira issue. |
+| [QA source corpus](chapter_12_RAG_QA_BuddyAI/data/) | Test cases, sample Jira issues, company and requirements documents, meeting notes, diagrams and Jenkins logs used to ground answers. The Figma folder holds a phase-two note. |
+| [Framework submodules](.gitmodules) | The Selenium/Java and Playwright/TypeScript repositories provide source-code examples for QABuddy. For a checkout with the full code corpus, run `git submodule update --init --recursive` from the root. |
+| [Root Python entry point](src/aitesterblueprin4x/__init__.py) | A small greeting confirms the package entry point. Individual labs have their own scripts and commands. |
+| [Field notes](learnings/) | Short accounts of implementation decisions, failures and fixes across chapters. The Python OS reference also lives here. |
+
+**When a second browser run fails.** Trace which event loop owns the asynchronous client. The project notes describe why recreating a loop per job broke a later run in a long-lived worker. [Event-loop investigation](learnings/2026-11-29-event-loop-closed-on-second-run.md)
+
+**When an existing Jira issue looks missing.** An issue lookup alone cannot distinguish a bad key from a credential problem in this case. The recorded investigation used the identity endpoint to test authentication independently. [Jira investigation](learnings/2026-11-29-jira-404-is-really-bad-token.md)
+
+**When a demo and a local run disagree.** First check which retrieval path served the answer. A hosted replay, a browser keyword search and the full local hybrid pipeline can use the same question while performing different work. [Hosted RAG field note](learnings/2026-10-03-self-hosted-rag-public-demo.md)
+
+[Back to contents](#contents)
 
 ## License
 
